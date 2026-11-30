@@ -235,6 +235,7 @@
     }
   }
 
+
   // 캐릭터 페이지: 대사 → 비주얼노벨 대화창
   function initStage() {
     var q = document.querySelector('.st-quote');

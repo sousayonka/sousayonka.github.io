@@ -1,0 +1,60 @@
+/* ════════════════════════════════════════════
+   SID-04 — 엔드필드풍 레이어 (ef.css)
+   산업 SF 톤: 노란 블록 라벨 · 해저드 스트라이프 · 쉐브론 · 세그먼트 바
+   ════════════════════════════════════════════ */
+:root{--ef-y:var(--yellow);--ef-ink:#0b0b0a;--ef-panel:#121211;--ef-line:#3a3a38;--ef-mono:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;
+  --ef-haz:repeating-linear-gradient(-45deg,var(--yellow) 0 7px,transparent 7px 14px)}
+
+/* ── 겹침 수정: 카드 등장 애니메이션이 끝나도 80px 밀려 있던 문제 ── */
+.sel[data-stagger].in > *{translate:0 0}
+
+/* ════════ 히어로 ════════ */
+.ef-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;animation:rise .7s 1s both}
+.ef-btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 20px;border:1px solid var(--ef-line);background:rgba(18,18,17,.85);color:#f2f2ef;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);isolation:isolate;overflow:hidden;transition:border-color .3s,color .3s}
+.ef-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ef-y);transform:translateX(-101%);transition:transform .45s var(--ease)}
+.ef-btn span{font:700 1rem/1 var(--cond);letter-spacing:.16em}
+.ef-btn small{font-size:.74rem;color:#9a9a96;transition:color .3s}
+.ef-btn i{font-style:normal;font-family:var(--ef-mono);font-size:.9rem;letter-spacing:-.1em;color:var(--ef-y);transition:color .3s}
+.ef-btn:hover,.ef-btn:focus-visible{border-color:var(--ef-y);color:var(--ef-ink);outline:none}
+.ef-btn:hover::before,.ef-btn:focus-visible::before{transform:none}
+.ef-btn:hover small,.ef-btn:hover i,.ef-btn:focus-visible small,.ef-btn:focus-visible i{color:var(--ef-ink)}
+.ef-btn.primary{background:var(--ef-y);border-color:var(--ef-y);color:var(--ef-ink)}
+.ef-btn.primary small,.ef-btn.primary i{color:rgba(11,11,10,.7)}
+.ef-btn.primary::before{background:#f7f5ee}
+.ef-btn.primary i{animation:efChev 1.4s steps(4) infinite}
+@keyframes efChev{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 -10% 0 0)}}
+/* 히어로 해저드 띠 */
+.ef-hazard{position:absolute;z-index:3;left:0;right:0;bottom:30px;height:22px;display:flex;align-items:center;pointer-events:none;border-top:1px solid rgba(227,191,69,.3);border-bottom:1px solid rgba(227,191,69,.3);background:linear-gradient(90deg,rgba(7,7,6,.9) 0 280px,transparent 280px),var(--ef-haz);opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(90deg,#000 40%,transparent)}
+.ef-hazard span{padding-left:clamp(20px,4vw,72px);font:600 .62rem var(--ef-mono);letter-spacing:.24em;color:var(--ef-y)}
+@media (max-width:820px){.ef-hazard{display:none}.ef-btn{height:46px;padding:0 16px}}
+
+/* ════════ 섹션 머리: 해저드 스트라이프 ════════ */
+.shead{background:var(--ef-haz) right 0 top 50%/84px 9px no-repeat}
+.shead .no::before{background:var(--ef-y);color:var(--ef-ink);box-shadow:none;font-weight:700}
+
+/* ════════ 형사 카드: 오퍼레이터 선택 화면풍 ════════ */
+.home-lineup.sel>*{transition:border-color .35s,box-shadow .35s}
+.home-lineup.sel>a:hover,.home-lineup.sel>a:focus-visible{box-shadow:0 0 0 1px var(--ef-y),0 14px 40px rgba(0,0,0,.5)}
+.ef-cls{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:stretch;pointer-events:none}
+.ef-cls b{display:grid;place-items:center;min-width:30px;height:30px;background:var(--ef-y);color:var(--ef-ink);font:800 1.15rem/1 var(--cond)}
+.ef-cls i{display:flex;align-items:center;padding:0 8px;background:rgba(11,11,10,.85);font:600 .58rem/1 var(--ef-mono);font-style:normal;letter-spacing:.2em;color:#ddd;border-bottom:1px solid var(--ef-y)}
+.home-lineup.sel .meta{overflow:hidden}
+.home-lineup.sel .meta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ef-haz);opacity:0;transition:opacity .3s}
+.home-lineup.sel>a:hover .meta::after,.home-lineup.sel>a:focus-visible .meta::after{opacity:1}
+.ef-sel{position:absolute;right:10px;top:12px;font:700 .64rem var(--ef-mono);letter-spacing:.16em;color:var(--ef-y);opacity:0;translate:-6px 0;transition:opacity .3s,translate .4s var(--ease)}
+.home-lineup.sel>a:hover .ef-sel,.home-lineup.sel>a:focus-visible .ef-sel{opacity:1;translate:0 0}
+.home-lineup .sel-num,.home-lineup .num::after{display:none}
+
+/* ════════ 아카이브 카드 ════════ */
+.arch a > span:first-child{display:inline-block;padding:3px 8px;background:var(--ef-y);color:var(--ef-ink)!important;font-family:var(--ef-mono)}
+
+/* ════════ 히어로 높이 보정 (버튼 자리 확보) ════════ */
+body.home-endfield .hero{height:clamp(520px,70vh,720px)}
+@media (max-width:820px){
+  body.home-endfield .hero{height:auto;min-height:0;padding:96px 0 150px}
+  body.home-endfield .hero-in{translate:0 0}
+  .ef-cta{gap:8px}
+  .ef-btn{height:44px;padding:0 14px;gap:9px}
+  .ef-btn span{font-size:.86rem;letter-spacing:.12em}
+}
+@media (max-width:620px){.shead{background:none}}

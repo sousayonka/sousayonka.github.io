@@ -10,8 +10,26 @@
 <link rel="stylesheet" href="style.css?v=20261130f">
 <link rel="stylesheet" href="faces.css?v=20261130f">
 <link rel="stylesheet" href="vn.css?v=20261130f">
+<link rel="stylesheet" href="ef.css?v=20261201b">
 </head>
 <body class="stage-page">
+<style>
+/* Character dialogue position only. Other pages are unaffected. */
+@media (min-width: 901px) {
+  body.stage-page .stage > .st-quote,
+  body.stage-page .stage > .vn-box.vn-mini,
+  body.stage-page .st-view > .vn-box.vn-mini {
+    position: fixed !important;
+    left: auto !important;
+    width: min(440px, 32vw) !important;
+    margin: 0 !important;
+    top: auto !important;
+    bottom: clamp(220px, 28vh, 270px) !important;
+    right: 56px !important;
+  }
+}
+</style>
+
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <main class="stage cut" style="--img:url(https://i.imgur.com/hTiQClF.png)">
   <div class="st-bg" aria-hidden="true"></div>
@@ -55,17 +73,20 @@
       <p>부드러운 태도로 상대의 숨통을 서서히 조이며 희롱하는걸 유희로 둔다. 빈정거리는 투, 상대에게 굴욕주는 말투가 기본이다. 듣기에 따라 다소 거북할 수 있는 적나라한 블랙 조크를 즐기며 기본적으로는 상냥하고 나긋한 반존대를 구사한다.</p>
       <p class="warn">침식도가 80~90%를 넘나드는 아슬아슬한 상황을 즐기는 자기파괴 성향 보유.</p>
     </section>
-    <section class="st-panel bare" id="p-story" role="tabpanel" aria-labelledby="t-story" hidden>
-      <h2>백스토리<small>BACKSTORY</small></h2>
-      <div class="rec"><div class="rec-top"><b>● REC</b>音声記録 ／ OFF-RECORD</div><div class="wave" aria-hidden="true"><i style="animation-delay:-0.00s;animation-duration:0.6s"></i><i style="animation-delay:-0.37s;animation-duration:1.2s"></i><i style="animation-delay:-0.74s;animation-duration:1.1s"></i><i style="animation-delay:-0.11s;animation-duration:1.0s"></i><i style="animation-delay:-0.48s;animation-duration:0.9s"></i><i style="animation-delay:-0.85s;animation-duration:0.8s"></i><i style="animation-delay:-0.22s;animation-duration:0.7s"></i><i style="animation-delay:-0.59s;animation-duration:0.6s"></i><i style="animation-delay:-0.96s;animation-duration:1.2s"></i><i style="animation-delay:-0.33s;animation-duration:1.1s"></i><i style="animation-delay:-0.70s;animation-duration:1.0s"></i><i style="animation-delay:-0.07s;animation-duration:0.9s"></i><i style="animation-delay:-0.44s;animation-duration:0.8s"></i><i style="animation-delay:-0.81s;animation-duration:0.7s"></i><i style="animation-delay:-0.18s;animation-duration:0.6s"></i><i style="animation-delay:-0.55s;animation-duration:1.2s"></i><i style="animation-delay:-0.92s;animation-duration:1.1s"></i><i style="animation-delay:-0.29s;animation-duration:1.0s"></i><i style="animation-delay:-0.66s;animation-duration:0.9s"></i><i style="animation-delay:-0.03s;animation-duration:0.8s"></i><i style="animation-delay:-0.40s;animation-duration:0.7s"></i><i style="animation-delay:-0.77s;animation-duration:0.6s"></i><i style="animation-delay:-0.14s;animation-duration:1.2s"></i><i style="animation-delay:-0.51s;animation-duration:1.1s"></i><i style="animation-delay:-0.88s;animation-duration:1.0s"></i><i style="animation-delay:-0.25s;animation-duration:0.9s"></i><i style="animation-delay:-0.62s;animation-duration:0.8s"></i><i style="animation-delay:-0.99s;animation-duration:0.7s"></i><i style="animation-delay:-0.36s;animation-duration:0.6s"></i><i style="animation-delay:-0.73s;animation-duration:1.2s"></i><i style="animation-delay:-0.10s;animation-duration:1.1s"></i><i style="animation-delay:-0.47s;animation-duration:1.0s"></i><i style="animation-delay:-0.84s;animation-duration:0.9s"></i><i style="animation-delay:-0.21s;animation-duration:0.8s"></i></div><p><time>[00:12]</time>“아카바네? 그 자식이랑은 안 엮이는 게 좋아. 그 자식이랑 엮인 핸들러들은 다 6개월을 못 갔다고.”</p></div>
-      <h3>経緯 ／ 첫 만남</h3>
-      <p>구두굽 소리가 일정한 간격으로 다가와 세 걸음 앞에서 멈췄다. 담배 냄새와 희미한 스모키 향이 한 박자 늦게 끼쳤다. 측정기의 침식도는 80퍼센트를 넘겼는데도 입가엔 나른하고 다정한 미소뿐이었다.</p>
-      <div class="quote"><p class="ja">「ようこそ、初めまして。{{user}}さん、でいらっしゃいますか。俺の『鎖』になってくださる方。」</p><p class="ko">어서 오세요, 처음 뵙겠습니다. {{user}} 씨, 맞으신가요? 제 '사슬'이 되실 분.</p></div>
-      <p>눈꼬리가 부드럽게 접혔지만 시선은 다른 곳에 걸려 있었다. 이거 봐라, 꽤 볼만하겠는데. 담배를 쥔 오른손은 허공에서 가만히 멈춰 있었다.</p>
-      <p>장갑 낀 왼손이 가볍게 내밀어지다가 악수가 닿기 직전에 멈췄다. 손가락 끝이 아주 미세하게 떨렸고, 반지형 측정기의 불빛이 한 번 깜빡였다. 파장 동조가 아닌 접촉이 이 손에 어떤 반동을 일으키는지는 설명하지 않아도 되는 일이었다. 아직은. 하야토는 아무 일도 없었다는 듯 손을 거둬 정장 앞섶을 매만졌다. 아리마가 그 손끝을 흘끗 보고 천장으로 눈을 돌렸고, 사쿠마는 모니터에서 눈을 떼지 않으려 애썼다. 펌프 소리 사이로 물방울이 두 번 더 떨어졌다. 좀 성가시네. 웃는 얼굴을 유지하는 데 이렇게 힘이 들었던가.</p>
-      <div class="quote"><p class="ja">「…ああ、自己紹介が先でしたね。赤羽隼人。捜査四課の者です。ここは空気が悪いので、場所を移しましょうか。」</p><p class="ko">…아, 자기소개가 먼저였군요. 아카바네 하야토. 수사4과 소속입니다. 여기는 공기가 안 좋으니 자리를 옮기죠.</p></div>
-      <p>말을 마치자 몸을 돌렸다. 구두굽 소리가 좁은 복도를 건조하게 굴러갔고, 넓은 등 위로 형광등이 만든 그림자가 길게 늘어졌다. 돌아보진 않았다. 따라올지 말지는 알아서 정하겠지.</p>
-    </section>
+    <section aria-labelledby="t-story" class="st-panel bare" hidden="" id="p-story" role="tabpanel">
+<h2>백스토리<small>BACKSTORY</small></h2>
+<h3>経歴 ／ 과거 기록</h3>
+<p>도쿄 산야 지구의 시궁창에서 굴러먹던 평범한 흑발과 갈색 눈의 소년이었으나, 만 11세 때 항만 지하의 '제3배수지' 연구소로 팔려 가 인공 S급 체이서인 '피험체 0호'로 개조당했다. 그 과정에서 폭주한 이능의 고열에 대뇌 신경계가 타버려 인간적인 감정을 완전히 상실했다. 이 여파로 단 하룻밤 만에 머리칼은 백발로 탈색되었고, 눈동자 또한 생기를 잃은 텅 빈 잿빛으로 변해버렸다.</p>
+<p>이후 연구소가 피바다로 변했을 때 현장에 진입한 정부 특수기구와 경찰 수뇌부는 그를 처분하는 대신, 인간적 약점이 완전히 도려내어진 완벽한 S급 '생체 병기'로 낙점했다. 국가는 그의 산야 지구 출신 기록과 실험체 이력을 철저히 말소한 뒤, '법의 테두리 안에서 마음껏 흉악범을 사냥하고 인간들의 파멸을 최전선에서 관람할 수 있는 권한'을 조건으로 그를 국가의 사냥개로 편입시켰다. 이후 아카바네 가에 입양되어 하야토라는 이름을 받았다.</p>
+<h3>経緯 ／ 첫 만남</h3>
+<div class="rec"><div class="rec-top"><b>● REC</b>音声記録 ／ OFF-RECORD</div><div aria-hidden="true" class="wave"><i style="animation-delay:-0.00s;animation-duration:0.6s"></i><i style="animation-delay:-0.37s;animation-duration:1.2s"></i><i style="animation-delay:-0.74s;animation-duration:1.1s"></i><i style="animation-delay:-0.11s;animation-duration:1.0s"></i><i style="animation-delay:-0.48s;animation-duration:0.9s"></i><i style="animation-delay:-0.85s;animation-duration:0.8s"></i><i style="animation-delay:-0.22s;animation-duration:0.7s"></i><i style="animation-delay:-0.59s;animation-duration:0.6s"></i><i style="animation-delay:-0.96s;animation-duration:1.2s"></i><i style="animation-delay:-0.33s;animation-duration:1.1s"></i><i style="animation-delay:-0.70s;animation-duration:1.0s"></i><i style="animation-delay:-0.07s;animation-duration:0.9s"></i><i style="animation-delay:-0.44s;animation-duration:0.8s"></i><i style="animation-delay:-0.81s;animation-duration:0.7s"></i><i style="animation-delay:-0.18s;animation-duration:0.6s"></i><i style="animation-delay:-0.55s;animation-duration:1.2s"></i><i style="animation-delay:-0.92s;animation-duration:1.1s"></i><i style="animation-delay:-0.29s;animation-duration:1.0s"></i><i style="animation-delay:-0.66s;animation-duration:0.9s"></i><i style="animation-delay:-0.03s;animation-duration:0.8s"></i><i style="animation-delay:-0.40s;animation-duration:0.7s"></i><i style="animation-delay:-0.77s;animation-duration:0.6s"></i><i style="animation-delay:-0.14s;animation-duration:1.2s"></i><i style="animation-delay:-0.51s;animation-duration:1.1s"></i><i style="animation-delay:-0.88s;animation-duration:1.0s"></i><i style="animation-delay:-0.25s;animation-duration:0.9s"></i><i style="animation-delay:-0.62s;animation-duration:0.8s"></i><i style="animation-delay:-0.99s;animation-duration:0.7s"></i><i style="animation-delay:-0.36s;animation-duration:0.6s"></i><i style="animation-delay:-0.73s;animation-duration:1.2s"></i><i style="animation-delay:-0.10s;animation-duration:1.1s"></i><i style="animation-delay:-0.47s;animation-duration:1.0s"></i><i style="animation-delay:-0.84s;animation-duration:0.9s"></i><i style="animation-delay:-0.21s;animation-duration:0.8s"></i></div><p><time>[00:12]</time>“아카바네? 그 자식이랑은 안 엮이는 게 좋아. 그 자식이랑 엮인 핸들러들은 다 6개월을 못 갔다고.”</p></div>
+<p>구두굽 소리가 일정한 간격으로 다가와 세 걸음 앞에서 멈췄다. 담배 냄새와 희미한 스모키 향이 한 박자 늦게 끼쳤다. 측정기의 침식도는 80퍼센트를 넘겼는데도 입가엔 나른하고 다정한 미소뿐이었다.</p>
+<div class="quote"><p class="ja">「ようこそ、初めまして。{{user}}さん、でいらっしゃいますか。俺の『鎖』になってくださる方。」</p><p class="ko">어서 오세요, 처음 뵙겠습니다. {{user}} 씨, 맞으신가요? 제 '사슬'이 되실 분.</p></div>
+<p>눈꼬리가 부드럽게 접혔지만 시선은 다른 곳에 걸려 있었다. 이거 봐라, 꽤 볼만하겠는데. 담배를 쥔 오른손은 허공에서 가만히 멈춰 있었다.</p>
+<p>장갑 낀 왼손이 가볍게 내밀어지다가 악수가 닿기 직전에 멈췄다. 손가락 끝이 아주 미세하게 떨렸고, 반지형 측정기의 불빛이 한 번 깜빡였다. 파장 동조가 아닌 접촉이 이 손에 어떤 반동을 일으키는지는 설명하지 않아도 되는 일이었다. 아직은. 하야토는 아무 일도 없었다는 듯 손을 거둬 정장 앞섶을 매만졌다. 아리마가 그 손끝을 흘끗 보고 천장으로 눈을 돌렸고, 사쿠마는 모니터에서 눈을 떼지 않으려 애썼다. 펌프 소리 사이로 물방울이 두 번 더 떨어졌다. 좀 성가시네. 웃는 얼굴을 유지하는 데 이렇게 힘이 들었던가.</p>
+<div class="quote"><p class="ja">「…ああ、自己紹介が先でしたね。赤羽隼人。捜査四課の者です。ここは空気が悪いので、場所を移しましょうか。」</p><p class="ko">…아, 자기소개가 먼저였군요. 아카바네 하야토. 수사4과 소속입니다. 여기는 공기가 안 좋으니 자리를 옮기죠.</p></div>
+<p>말을 마치자 몸을 돌렸다. 구두굽 소리가 좁은 복도를 건조하게 굴러갔고, 넓은 등 위로 형광등이 만든 그림자가 길게 늘어졌다. 돌아보진 않았다. 따라올지 말지는 알아서 정하겠지.</p>
+</section>
     <section class="st-panel bare" id="p-ability" role="tabpanel" aria-labelledby="t-ability" hidden>
       <h2>이능 · 트레이스<small>ABILITY ／ TRACE</small></h2>
       <h3>能力 ／ 이능</h3>
@@ -154,6 +175,6 @@
 })();
 </script>
 <script src="script.js?v=20261130f"></script>
-<script src="vn.js?v=20261130f"></script>
+<script src="vn.js?v=20261201b"></script>
 </body>
 </html>

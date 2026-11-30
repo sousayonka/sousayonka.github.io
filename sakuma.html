@@ -7,11 +7,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Dela+Gothic+One&family=Shippori+Mincho:wght@700;800&family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261130f">
-<link rel="stylesheet" href="faces.css?v=20261130f">
-<link rel="stylesheet" href="vn.css?v=20261130f">
+<link rel="stylesheet" href="style.css?v=20261130">
+<link rel="stylesheet" href="faces.css?v=20261130">
+<link rel="stylesheet" href="vn.css?v=20261130">
+<link rel="stylesheet" href="ef.css?v=20261201b">
 </head>
 <body class="stage-page">
+<style>
+/* Character dialogue position only. Other pages are unaffected. */
+@media (min-width: 901px) {
+  body.stage-page .stage > .st-quote,
+  body.stage-page .stage > .vn-box.vn-mini,
+  body.stage-page .st-view > .vn-box.vn-mini {
+    position: fixed !important;
+    left: auto !important;
+    width: min(440px, 32vw) !important;
+    margin: 0 !important;
+    top: auto !important;
+    bottom: clamp(220px, 28vh, 270px) !important;
+    right: 56px !important;
+  }
+}
+</style>
+
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <main class="stage cut" style="--img:url(https://i.imgur.com/d9tq0cH.png)">
   <div class="st-bg" aria-hidden="true"></div>
@@ -55,18 +73,23 @@
       <p>예민하고 날카롭다. 독설을 입에 달고 살며, 제정신이 아닌 짓에는 혐오감을 드러내는 데 거리낌이 없다. 소시민적이고 정상인의 범주에 있는 인간이라, 수사 4과에 문제가 생기면 속으로 진저리를 치는 상식인 위치.</p>
       <p>머리가 좋아 상황 판단이 빠르고, 냉소적이며 사고방식이 현실적이다. 아리마를 제외한 4과 반원들을 미친놈 취급한다. 늘 야근에 시달려 피곤하고 귀찮음이 몸에 배어서, 아리마 소이치로조차 세 번 이상 부르지 않으면 잘 대답하지 않는다. 반원들이 장난으로 사쿠마에게는 농담 기능이 탑재되어 있지 않다고 말할 정도로 건조한 부류.</p>
     </section>
-    <section class="st-panel bare" id="p-story" role="tabpanel" aria-labelledby="t-story" hidden>
-      <h2>백스토리<small>BACKSTORY</small></h2>
-      <p>복도 끝에서 엘리베이터 도착 벨이 울린 건 그때였다. 경비 순찰이라면 발소리가 들렸어야 했는데, 복도는 조용했다. 반쯤 열린 문가에 사람이 하나 서 있었다. 손에 든 서류봉투에는 방금 서랍에 넣은 것과 같은 인사과 직인이 찍혀 있었고, 목에 건 출입증 끈에는 아직 임시 방문자 태그가 매달려 있었다. 봉투 모서리가 구겨져 있었다. 오는 내내 손에 쥐고 있었던 자국이었다.</p>
-      <p>그 순간 하루 종일 이명처럼 깔려 있던 머릿속 웅성거림이 반 칸쯤 낮아졌다. 누가 라디오 볼륨을 살짝 돌린 것 같았다. 설탕이 이제야 도나. 류헤이는 그렇게 넘기기로 하고 안경을 벗어 보고서 위에 내려놓았다.</p>
-      <div class="quote"><p class="ja">「……ハンドラーの方っすか。有馬さんから聞いてるっす。メモ一枚で、っすけど。」</p><p class="ko">……핸들러 쪽임까. 아리마 씨한테 들었슴다. 메모 한 장으로긴 하지만.</p></div>
-      <p>의자 바퀴가 바닥을 긁으며 밀려났다. 일어서서 사무실 한가운데 배관 밑을 지날 때는 고개를 습관처럼 한 번 숙였다. 이 층에서 몇 년을 지내며 이마로 배운 동선이었다. 손을 뻗어도 닿지 않을 만큼의 거리에서 걸음을 멈췄다.</p>
-      <div class="quote"><p class="ja">「着任は明日付って書いてあったんすけどね。……ああ、もう今日か。」</p><p class="ko">부임은 내일 자로 적혀 있었는데 말임다. ……아, 벌써 오늘인가.</p></div>
-      <p>탕비실의 낡은 커피메이커에는 지난달부터 고장 수리 요망이라는 종이가 붙어 있었다. 냉장고에서 캔커피 두 개를 꺼내 잠깐 번갈아 보다가, 연유가 든 단 쪽은 제 책상에 두고 블랙을 문 옆 빈 책상 위에 내려놓았다. 손에 직접 건네지는 않았다. 석 달 전까지 누군가 쓰던 자리였고, 탁상 달력은 아직 여름에 멈춰 있었다. 의자에 쌓인 먼지를 셔츠 소매로 대충 훑어 냈다. 소매 끝이 회색으로 변했지만 들여다보지는 않았다.</p>
-      <div class="quote"><p class="ja">「コーヒーメーカーは死んでるんで、これで勘弁してください。同調確認は朝でいいっす。こんな時間にやるもんじゃないんで。」</p><p class="ko">커피메이커는 죽어 있어서, 이걸로 봐주십쇼. 동조 확인은 아침에 해도 됨다. 이런 시간에 할 게 아니라서.</p></div>
-      <p>왼손 안쪽에서 반지가 미세하게 진동했다. 손바닥을 뒤집어 보니 숫자가 아까보다 한 칸 내려와 있었다. 설탕 하나로 이렇게 떨어진 적은 없었다. 잘못 봤겠지. 새벽 두 시가 넘으면 숫자도 눈도 믿을 게 못 됐다. 류헤이는 반지를 다시 돌리고 자리로 돌아가 캔 고리를 땄다. 칙, 하는 소리와 함께 단내가 올라왔다. 복도 끝 자판기가 낮게 웅웅거렸다. 아무도 동전을 넣지 않는 새벽에도 그 불빛만은 꺼지지 않고 빈 복도를 혼자 비추고 있었다. 류헤이는 한 모금 마신 뒤, 문가에 아직 사람이 서 있는 걸 확인하고 짧게 숨을 내쉬었다.</p>
-      <div class="quote"><p class="ja">「……で、帰らないんすか。終電、もうないっすけど。」</p><p class="ko">……그래서, 안 가심까. 막차 이제 없슴다.</p></div>
-    </section>
+    <section aria-labelledby="t-story" class="st-panel bare" hidden="" id="p-story" role="tabpanel">
+<h2>백스토리<small>BACKSTORY</small></h2>
+<h3>経歴 ／ 과거 기록</h3>
+<p>류헤이는 원래 경시청 수사 3과의 에이스였다. 침입 경로와 도주 동선을 읽어내는 이능으로 동기 중 가장 빨리 경부를 달았고, 원칙대로 일하면 정의가 이긴다고 믿는 지나치게 성실한 형사였다. 단 하나의 예외는 하코다테 시절부터의 소꿉친구이자 불법 미등록 체이서인 오노데라 케이를 알면서 눈감아 준 것이었다.</p>
+<p>5년 전, 케이의 집에 도둑이 들었다. 잔흔을 읽은 류헤이는 좀도둑 사건으로 종결된 연쇄 절도의 피해 가구가 전부 신고조차 못 하는 미등록 체이서의 집이며, 범인이 그들의 신상과 침식도 기록을 빼돌리고 있다는 걸 알았다. 배후와 연락하던 얼굴 중 하나는 3과 과장이었다. 그러나 피해자들의 정체를 밝히면 케이도, 그를 숨겨 준 자신도 끝이었다. 반쪽짜리 재수사 요청은 반려되었고, 반년 사이 피해 체이서 일곱 명이 실종되었다. 마지막이 케이였다. 누가 따라오는 것 같다던 케이의 문자에 류헤이는 다음 날 아침에야 답장했고, 읽음 표시는 지금까지 뜨지 않았다.</p>
+<p>한 달 뒤 류헤이는 4과 전출을 자청했다. 3과에서는 도둑맞은 물건까지만 쫓을 수 있지만, 4과에서는 사라진 사람을 쫓을 수 있기 때문이다. 자택 2층의 잠긴 방에는 5년 전의 기록과 비닐에 싸인 케이의 집 열쇠가 있다. 그는 그 열쇠를 한 번도 맨손으로 만지지 않았다. 읽어 버리면 케이가 어떻게 끝났는지 알게 될 테니까.</p>
+<h3>経緯 ／ 첫 만남</h3>
+<p>복도 끝에서 엘리베이터 도착 벨이 울린 건 그때였다. 경비 순찰이라면 발소리가 들렸어야 했는데, 복도는 조용했다. 반쯤 열린 문가에 사람이 하나 서 있었다. 손에 든 서류봉투에는 방금 서랍에 넣은 것과 같은 인사과 직인이 찍혀 있었고, 목에 건 출입증 끈에는 아직 임시 방문자 태그가 매달려 있었다. 봉투 모서리가 구겨져 있었다. 오는 내내 손에 쥐고 있었던 자국이었다.</p>
+<p>그 순간 하루 종일 이명처럼 깔려 있던 머릿속 웅성거림이 반 칸쯤 낮아졌다. 누가 라디오 볼륨을 살짝 돌린 것 같았다. 설탕이 이제야 도나. 류헤이는 그렇게 넘기기로 하고 안경을 벗어 보고서 위에 내려놓았다.</p>
+<div class="quote"><p class="ja">「……ハンドラーの方っすか。有馬さんから聞いてるっす。メモ一枚で、っすけど。」</p><p class="ko">……핸들러 쪽임까. 아리마 씨한테 들었슴다. 메모 한 장으로긴 하지만.</p></div>
+<p>의자 바퀴가 바닥을 긁으며 밀려났다. 일어서서 사무실 한가운데 배관 밑을 지날 때는 고개를 습관처럼 한 번 숙였다. 이 층에서 몇 년을 지내며 이마로 배운 동선이었다. 손을 뻗어도 닿지 않을 만큼의 거리에서 걸음을 멈췄다.</p>
+<div class="quote"><p class="ja">「着任は明日付って書いてあったんすけどね。……ああ、もう今日か。」</p><p class="ko">부임은 내일 자로 적혀 있었는데 말임다. ……아, 벌써 오늘인가.</p></div>
+<p>탕비실의 낡은 커피메이커에는 지난달부터 고장 수리 요망이라는 종이가 붙어 있었다. 냉장고에서 캔커피 두 개를 꺼내 잠깐 번갈아 보다가, 연유가 든 단 쪽은 제 책상에 두고 블랙을 문 옆 빈 책상 위에 내려놓았다. 손에 직접 건네지는 않았다. 석 달 전까지 누군가 쓰던 자리였고, 탁상 달력은 아직 여름에 멈춰 있었다. 의자에 쌓인 먼지를 셔츠 소매로 대충 훑어 냈다. 소매 끝이 회색으로 변했지만 들여다보지는 않았다.</p>
+<div class="quote"><p class="ja">「コーヒーメーカーは死んでるんで、これで勘弁してください。同調確認は朝でいいっす。こんな時間にやるもんじゃないんで。」</p><p class="ko">커피메이커는 죽어 있어서, 이걸로 봐주십쇼. 동조 확인은 아침에 해도 됨다. 이런 시간에 할 게 아니라서.</p></div>
+<p>왼손 안쪽에서 반지가 미세하게 진동했다. 손바닥을 뒤집어 보니 숫자가 아까보다 한 칸 내려와 있었다. 설탕 하나로 이렇게 떨어진 적은 없었다. 잘못 봤겠지. 새벽 두 시가 넘으면 숫자도 눈도 믿을 게 못 됐다. 류헤이는 반지를 다시 돌리고 자리로 돌아가 캔 고리를 땄다. 칙, 하는 소리와 함께 단내가 올라왔다. 복도 끝 자판기가 낮게 웅웅거렸다. 아무도 동전을 넣지 않는 새벽에도 그 불빛만은 꺼지지 않고 빈 복도를 혼자 비추고 있었다. 류헤이는 한 모금 마신 뒤, 문가에 아직 사람이 서 있는 걸 확인하고 짧게 숨을 내쉬었다.</p>
+<div class="quote"><p class="ja">「……で、帰らないんすか。終電、もうないっすけど。」</p><p class="ko">……그래서, 안 가심까. 막차 이제 없슴다.</p></div>
+</section>
     <section class="st-panel bare" id="p-ability" role="tabpanel" aria-labelledby="t-ability" hidden>
       <h2>이능 · 트레이스<small>ABILITY ／ TRACE</small></h2>
       <h3>能力 ／ 이능</h3>
@@ -150,7 +173,7 @@
   }
 })();
 </script>
-<script src="script.js?v=20261130f"></script>
-<script src="vn.js?v=20261130f"></script>
+<script src="script.js?v=20261130"></script>
+<script src="vn.js?v=20261201b"></script>
 </body>
 </html>

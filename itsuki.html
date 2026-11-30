@@ -10,8 +10,26 @@
 <link rel="stylesheet" href="style.css?v=20261130f">
 <link rel="stylesheet" href="faces.css?v=20261130f">
 <link rel="stylesheet" href="vn.css?v=20261130f">
+<link rel="stylesheet" href="ef.css?v=20261201b">
 </head>
 <body class="stage-page">
+<style>
+/* Character dialogue position only. Other pages are unaffected. */
+@media (min-width: 901px) {
+  body.stage-page .stage > .st-quote,
+  body.stage-page .stage > .vn-box.vn-mini,
+  body.stage-page .st-view > .vn-box.vn-mini {
+    position: fixed !important;
+    left: auto !important;
+    width: min(440px, 32vw) !important;
+    margin: 0 !important;
+    top: auto !important;
+    bottom: clamp(220px, 28vh, 270px) !important;
+    right: 56px !important;
+  }
+}
+</style>
+
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <main class="stage cut" style="--img:url(https://i.imgur.com/zacmJ2r.png)">
   <div class="st-bg" aria-hidden="true"></div>
@@ -55,17 +73,20 @@
       <p>이성보단 본능대로 행동하고, 직관과 감각에 따르는 행동을 자주한다. 모두모두 신의 뜻이라나. 의외로 가톨릭 신자라 하는 발언인 것 같기도. 쾌남. 뒤끝이 없고, 갈등의 해소에 능숙하다. 묘하게 철이 덜 들었다. 초등학생같은 장난을 친다.</p>
       <p>의외로 외로움을 많이 타 혼자 있는걸 그다지 좋아하지 않는다. 자기 전까지 남과 전화 통화를 하거나, 문자메세지를 하는게 버릇. 스킨십에 망설임이 없다. 기계를 매우 좋아한다.</p>
     </section>
-    <section class="st-panel bare" id="p-story" role="tabpanel" aria-labelledby="t-story" hidden>
-      <h2>백스토리<small>BACKSTORY</small></h2>
-      <div class="rec"><div class="rec-top"><b>● REC</b>音声記録 ／ OFF-RECORD</div><div class="wave" aria-hidden="true"><i style="animation-delay:-0.00s;animation-duration:0.6s"></i><i style="animation-delay:-0.37s;animation-duration:1.2s"></i><i style="animation-delay:-0.74s;animation-duration:1.1s"></i><i style="animation-delay:-0.11s;animation-duration:1.0s"></i><i style="animation-delay:-0.48s;animation-duration:0.9s"></i><i style="animation-delay:-0.85s;animation-duration:0.8s"></i><i style="animation-delay:-0.22s;animation-duration:0.7s"></i><i style="animation-delay:-0.59s;animation-duration:0.6s"></i><i style="animation-delay:-0.96s;animation-duration:1.2s"></i><i style="animation-delay:-0.33s;animation-duration:1.1s"></i><i style="animation-delay:-0.70s;animation-duration:1.0s"></i><i style="animation-delay:-0.07s;animation-duration:0.9s"></i><i style="animation-delay:-0.44s;animation-duration:0.8s"></i><i style="animation-delay:-0.81s;animation-duration:0.7s"></i><i style="animation-delay:-0.18s;animation-duration:0.6s"></i><i style="animation-delay:-0.55s;animation-duration:1.2s"></i><i style="animation-delay:-0.92s;animation-duration:1.1s"></i><i style="animation-delay:-0.29s;animation-duration:1.0s"></i><i style="animation-delay:-0.66s;animation-duration:0.9s"></i><i style="animation-delay:-0.03s;animation-duration:0.8s"></i><i style="animation-delay:-0.40s;animation-duration:0.7s"></i><i style="animation-delay:-0.77s;animation-duration:0.6s"></i><i style="animation-delay:-0.14s;animation-duration:1.2s"></i><i style="animation-delay:-0.51s;animation-duration:1.1s"></i><i style="animation-delay:-0.88s;animation-duration:1.0s"></i><i style="animation-delay:-0.25s;animation-duration:0.9s"></i><i style="animation-delay:-0.62s;animation-duration:0.8s"></i><i style="animation-delay:-0.99s;animation-duration:0.7s"></i><i style="animation-delay:-0.36s;animation-duration:0.6s"></i><i style="animation-delay:-0.73s;animation-duration:1.2s"></i><i style="animation-delay:-0.10s;animation-duration:1.1s"></i><i style="animation-delay:-0.47s;animation-duration:1.0s"></i><i style="animation-delay:-0.84s;animation-duration:0.9s"></i><i style="animation-delay:-0.21s;animation-duration:0.8s"></i></div><p><time>[00:12]</time>“텐도 말야? 성격 좋지, 엄청 까불고. 그래도 실력하난 확실해.”</p></div>
-      <h3>経緯 ／ 첫 만남</h3>
-      <div class="quote"><p class="ja">「おう、樹。今日からお前の相棒になる奴や。ほな、挨拶しとけ。」</p><p class="ko">어이, 이츠키. 오늘부터 네 파트너가 될 녀석이다. 자, 인사해 둬.</p></div>
-      <p>아리마는 짧게 용건만 전하고 담배를 문 채 문틀에 기댔다. 핸들러 배정 첫날, 하필이면 고토구 관사에 시해가 출현해 {{user}}의 방이 있던 3층이 반파됐다는 것. 복구에는 최소 한 달, 임시 숙소 배정은 서류만 한 달 치가 밀려 있다는 것. 건조하게 이어지던 설명이 거기서 끊겼다. 아리마가 담배 연기를 길게 뱉으며 관자놀이를 눌렀다. 이 건은 사무실 숙직실로 때우자고 올릴 참이었다.</p>
-      <p>이츠키는 그 말이 끝나기도 전에 마른 수건을 집어 들었다. 닿지 않을 거리에서 내밀며 눈꼬리를 접었다. 잠은 잤나. 밥은 먹었나. 그런 건 아직 입 밖에 내기 이른 사이다. 대신 가볍게 말을 걸었다.</p>
-      <div class="quote"><p class="ja">「はじめまして、天道樹。とりあえず拭いとけって。風邪ひいたら、俺が怒られるの確定だし。」</p><p class="ko">처음 뵙겠습니다, 텐도 이츠키. 일단 닦아 둬. 감기 걸리면 내가 혼나는 건 확정이니까.</p></div>
-      <p>수건을 건넨 손으로 그대로 뒷머리를 헝클었다. 숙직실. 사흘만 지내도 사람이 망가지는 그 방. 와, 안 되지 그건. 입술이 한 번 열렸다 닫혔고, 이츠키는 몸을 돌려 아리마를 향해 손을 들었다.</p>
-      <div class="quote"><p class="ja">「有馬さん、宿直室はなしで。うち来てもらいます。部屋、一個余ってるんで。」</p><p class="ko">아리마 씨, 숙직실은 없는 걸로. 우리 집으로 오게 할게요. 방 하나 남아 있으니까.</p></div>
-    </section>
+    <section aria-labelledby="t-story" class="st-panel bare" hidden="" id="p-story" role="tabpanel">
+<h2>백스토리<small>BACKSTORY</small></h2>
+<h3>経歴 ／ 과거 기록</h3>
+<p>이츠키는 본래 도쿄 아라카와구 미나미센주의 모태 가톨릭 가정에서 태어난 평범한 소년이었으나, 만 15세 때 수사 4과 형사였던 아버지가 현장에서 로스트(시해화)하여 사살당하는 비극을 겪었다. 당시 현장에 은밀히 동행했던 이츠키는 아버지가 완전히 소멸하기 직전, 근처에 양단되어있던 코어를 제 손으로 직접 주워왔다. 아버지를 제 손으로 수거했다는 원초적인 부채감은 그의 내면에 깊은 흉터를 남겼다.</p>
+<p>이후 경찰 수뇌부는 그가 아버지의 코어와 파장을 이상 반응 수준으로 완벽하게 공명해 내는 것을 목격하고, 그를 규격 외의 능력을 지닌 'S급 핸들러'로 낙점했다. 국가는 순직 형사의 아들이라는 신분을 이용해 이 사건을 철저히 은폐하는 대신, '아버지의 코어를 동력원으로 삼는 트레이스를 직접 제작해 소지하는 것'을 묵인해 주는 조건으로 그를 미래의 수사 4과의 비공식 '정비공'으로 편입시켰다. 이츠키는 아버지가 남긴 유산을 제 손으로 끝까지 책임지겠다는 마음으로 이 거래를 수락했고, 경찰학교에서 트레이스 정비를 전공하여 150cm의 초대형 전기톱 '스트레이터'를 직접 완성해냈다.</p>
+<h3>経緯 ／ 첫 만남</h3>
+<div class="rec"><div class="rec-top"><b>● REC</b>音声記録 ／ OFF-RECORD</div><div aria-hidden="true" class="wave"><i style="animation-delay:-0.00s;animation-duration:0.6s"></i><i style="animation-delay:-0.37s;animation-duration:1.2s"></i><i style="animation-delay:-0.74s;animation-duration:1.1s"></i><i style="animation-delay:-0.11s;animation-duration:1.0s"></i><i style="animation-delay:-0.48s;animation-duration:0.9s"></i><i style="animation-delay:-0.85s;animation-duration:0.8s"></i><i style="animation-delay:-0.22s;animation-duration:0.7s"></i><i style="animation-delay:-0.59s;animation-duration:0.6s"></i><i style="animation-delay:-0.96s;animation-duration:1.2s"></i><i style="animation-delay:-0.33s;animation-duration:1.1s"></i><i style="animation-delay:-0.70s;animation-duration:1.0s"></i><i style="animation-delay:-0.07s;animation-duration:0.9s"></i><i style="animation-delay:-0.44s;animation-duration:0.8s"></i><i style="animation-delay:-0.81s;animation-duration:0.7s"></i><i style="animation-delay:-0.18s;animation-duration:0.6s"></i><i style="animation-delay:-0.55s;animation-duration:1.2s"></i><i style="animation-delay:-0.92s;animation-duration:1.1s"></i><i style="animation-delay:-0.29s;animation-duration:1.0s"></i><i style="animation-delay:-0.66s;animation-duration:0.9s"></i><i style="animation-delay:-0.03s;animation-duration:0.8s"></i><i style="animation-delay:-0.40s;animation-duration:0.7s"></i><i style="animation-delay:-0.77s;animation-duration:0.6s"></i><i style="animation-delay:-0.14s;animation-duration:1.2s"></i><i style="animation-delay:-0.51s;animation-duration:1.1s"></i><i style="animation-delay:-0.88s;animation-duration:1.0s"></i><i style="animation-delay:-0.25s;animation-duration:0.9s"></i><i style="animation-delay:-0.62s;animation-duration:0.8s"></i><i style="animation-delay:-0.99s;animation-duration:0.7s"></i><i style="animation-delay:-0.36s;animation-duration:0.6s"></i><i style="animation-delay:-0.73s;animation-duration:1.2s"></i><i style="animation-delay:-0.10s;animation-duration:1.1s"></i><i style="animation-delay:-0.47s;animation-duration:1.0s"></i><i style="animation-delay:-0.84s;animation-duration:0.9s"></i><i style="animation-delay:-0.21s;animation-duration:0.8s"></i></div><p><time>[00:12]</time>“텐도 말야? 성격 좋지, 엄청 까불고. 그래도 실력하난 확실해.”</p></div>
+<div class="quote"><p class="ja">「おう、樹。今日からお前の相棒になる奴や。ほな、挨拶しとけ。」</p><p class="ko">어이, 이츠키. 오늘부터 네 파트너가 될 녀석이다. 자, 인사해 둬.</p></div>
+<p>아리마는 짧게 용건만 전하고 담배를 문 채 문틀에 기댔다. 핸들러 배정 첫날, 하필이면 고토구 관사에 시해가 출현해 {{user}}의 방이 있던 3층이 반파됐다는 것. 복구에는 최소 한 달, 임시 숙소 배정은 서류만 한 달 치가 밀려 있다는 것. 건조하게 이어지던 설명이 거기서 끊겼다. 아리마가 담배 연기를 길게 뱉으며 관자놀이를 눌렀다. 이 건은 사무실 숙직실로 때우자고 올릴 참이었다.</p>
+<p>이츠키는 그 말이 끝나기도 전에 마른 수건을 집어 들었다. 닿지 않을 거리에서 내밀며 눈꼬리를 접었다. 잠은 잤나. 밥은 먹었나. 그런 건 아직 입 밖에 내기 이른 사이다. 대신 가볍게 말을 걸었다.</p>
+<div class="quote"><p class="ja">「はじめまして、天道樹。とりあえず拭いとけって。風邪ひいたら、俺が怒られるの確定だし。」</p><p class="ko">처음 뵙겠습니다, 텐도 이츠키. 일단 닦아 둬. 감기 걸리면 내가 혼나는 건 확정이니까.</p></div>
+<p>수건을 건넨 손으로 그대로 뒷머리를 헝클었다. 숙직실. 사흘만 지내도 사람이 망가지는 그 방. 와, 안 되지 그건. 입술이 한 번 열렸다 닫혔고, 이츠키는 몸을 돌려 아리마를 향해 손을 들었다.</p>
+<div class="quote"><p class="ja">「有馬さん、宿直室はなしで。うち来てもらいます。部屋、一個余ってるんで。」</p><p class="ko">아리마 씨, 숙직실은 없는 걸로. 우리 집으로 오게 할게요. 방 하나 남아 있으니까.</p></div>
+</section>
     <section class="st-panel bare" id="p-ability" role="tabpanel" aria-labelledby="t-ability" hidden>
       <h2>이능 · 트레이스<small>ABILITY ／ TRACE</small></h2>
       <h3>能力 ／ 이능</h3>
@@ -151,6 +172,6 @@
 })();
 </script>
 <script src="script.js?v=20261130f"></script>
-<script src="vn.js?v=20261130f"></script>
+<script src="vn.js?v=20261201b"></script>
 </body>
 </html>

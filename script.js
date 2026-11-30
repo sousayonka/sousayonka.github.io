@@ -148,7 +148,7 @@
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
       pageCtl.signal.addEventListener('abort', function () { so.disconnect(); });
-      document.querySelectorAll('.wsec').forEach(function (s) { so.observe(s); });
+      document.querySelectorAll('.wsec, #lost, #corpse').forEach(function (s) { so.observe(s); });
     }
 
     // 도쿄 시각
@@ -170,6 +170,28 @@
     if (!href || href.charAt(0) === '#' || a.target === '_blank' || a.hasAttribute('download')) return false;
     var url = new URL(a.href, location.href);
     return url.origin === location.origin && /\.html$|\/$/.test(url.pathname);
+  }
+
+  // Load the destination's own stylesheet stack before switching layouts.
+  function prepareStyles(html, url) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var wanted = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
+    var old = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
+    var next = [];
+    return Promise.all(wanted.map(function (src) {
+      var href = new URL(src.getAttribute('href'), url).href;
+      var existing = old.find(function (link) { return link.href === href; });
+      if (existing) { next.push(existing); return Promise.resolve(); }
+      var link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = href; link.media = 'not all';
+      next.push(link);
+      return new Promise(function (resolve, reject) {
+        link.onload = resolve; link.onerror = reject; document.head.appendChild(link);
+      });
+    })).then(function () {
+      old.forEach(function (link) { if (next.indexOf(link) === -1) link.remove(); });
+      next.forEach(function (link) { link.media = 'all'; document.head.appendChild(link); });
+    });
   }
 
   function swap(html, url, push) {
@@ -220,10 +242,13 @@
     Promise.all([load, wait]).then(function (v) {
       if (done) return;
       if (v[0].indexOf('script.js') < 0) throw new Error('not a site page');
-      swap(v[0], url, push);
-      done = true;
-      clearTimeout(guard);
-      busy = false;
+      return prepareStyles(v[0], url).then(function () {
+        if (done) return;
+        swap(v[0], url, push);
+        done = true;
+        clearTimeout(guard);
+        busy = false;
+      });
     }).catch(function () {
       done = true;
       location.href = url;   // 실패하면 평소처럼 이동
@@ -233,6 +258,7 @@
   document.addEventListener('click', function (e) {
     try {
       if (busy || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (location.protocol === 'file:') return;
       if (!window.fetch || !window.history || !history.pushState) return;   // 오래된 브라우저는 평소처럼
       var a = e.target.closest && e.target.closest('a');
       if (!a || !isInternal(a)) return;
@@ -262,11 +288,12 @@
     '<span class="bgm-hint">▶ 눌러서 이어 듣기</span>' +
     '<button class="bgm-btn" type="button" aria-pressed="false" aria-label="배경음악 재생">' +
       '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-      '<span class="bgm-txt"><b>BGM</b><small>OFF</small></span>' +
+      '<span class="bgm-txt"><b>AUDIO / BGM</b><small>STANDBY</small></span>' +
     '</button>' +
-    '<div class="bgm-more">' +
+    '<button class="bgm-expand" type="button" aria-label="BGM 플레이어 펼치기" aria-controls="bgm-more" aria-expanded="false">⌃</button>' +
+    '<div class="bgm-more" id="bgm-more" hidden>' +
       '<div class="bgm-title" aria-live="polite"><span>SPECIAL INVESTIGATION DIVISION 04</span></div>' +
-      '<input class="bgm-vol" type="range" min="0" max="100" step="1" aria-label="음량">' +
+      '<div class="bgm-time"><span class="bgm-elapsed">00:00</span><span class="bgm-duration">--:--</span></div><div class="bgm-progress" aria-hidden="true"><i></i></div><label class="bgm-volume-label" for="bgm-volume">VOLUME / 음량</label><input id="bgm-volume" class="bgm-vol" type="range" min="0" max="100" step="1" aria-label="음량">' +
     '</div>' +
     '<div class="bgm-frame" aria-hidden="true"><div id="bgm-yt"></div></div>';
   document.body.appendChild(box);
@@ -275,6 +302,11 @@
   var label = box.querySelector('.bgm-txt small');
   var title = box.querySelector('.bgm-title span');
   var vol = box.querySelector('.bgm-vol');
+  var expand = box.querySelector('.bgm-expand');
+  var more = box.querySelector('.bgm-more');
+  function setOpen(open) { box.classList.toggle('open', open); more.hidden = !open; expand.setAttribute('aria-expanded', String(open)); expand.setAttribute('aria-label', open ? 'BGM 플레이어 접기' : 'BGM 플레이어 펼치기'); expand.textContent = open ? '⌄' : '⌃'; }
+  expand.addEventListener('click', function () { setOpen(!box.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { setOpen(false); expand.focus(); } });
   var state = { on: false, t: 0, vol: 40 };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   if (state.vid !== VIDEO) { state.t = 0; state.vid = VIDEO; }
@@ -288,7 +320,7 @@
     box.classList.toggle('playing', playing);
     btn.setAttribute('aria-pressed', String(playing));
     btn.setAttribute('aria-label', playing ? '배경음악 정지' : '배경음악 재생');
-    label.textContent = playing ? 'ON AIR' : 'OFF';
+    label.textContent = playing ? 'ON AIR' : 'STANDBY';
   }
 
   // 유튜브 API 불러오기
@@ -347,7 +379,7 @@
 
   // 재생 위치 저장 (페이지를 옮겨도 이어 듣기)
   setInterval(function () {
-    if (ready && player.getPlayerState() === YT.PlayerState.PLAYING) { state.t = player.getCurrentTime(); save(); }
+    if (ready) { try { var t = player.getCurrentTime() || 0, d = player.getDuration() || 0; var fmt = function(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');}; box.querySelector('.bgm-elapsed').textContent = fmt(t); box.querySelector('.bgm-duration').textContent = d ? fmt(d) : '--:--'; box.querySelector('.bgm-progress i').style.width = (d ? Math.min(100,t/d*100):0)+'%'; if(player.getPlayerState() === YT.PlayerState.PLAYING){state.t=t;save();} } catch(e){} }
   }, 1000);
   window.addEventListener('pagehide', function () {
     if (ready) { try { state.t = player.getCurrentTime(); } catch (e) {} save(); }
