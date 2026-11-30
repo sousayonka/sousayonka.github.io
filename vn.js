@@ -183,12 +183,6 @@
     return m;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function showLog(dlg) {
-    var rows = dlg.log().map(function (l) {
-      return '<li class="' + (l.who ? '' : 'narr') + '"><b>' + esc(l.who || '―') + '</b><p>' + esc(l.text) + (l.sub ? '<small>' + esc(l.sub) + '</small>' : '') + '</p></li>';
-    }).join('');
-    modal('<h2>BACKLOG<small>대화 기록</small></h2><ol class="vn-log">' + rows + '</ol>', 'log');
-  }
   function showConfig() {
     function seg(key, labels) {
       return '<div class="vn-seg" data-key="' + key + '">' + labels.map(function (l, i) {
@@ -229,7 +223,6 @@
   function init() {
     if (pageDlg) { pageDlg.stop(); pageDlg = null; }
     setupCursor();
-    initTitle();
     initStage();
     initSpoiler();
     // 일반 페이지 상단 바에 CONFIG 버튼
@@ -280,169 +273,16 @@
     var h = p.querySelector('h2');
     var n = document.createElement('div');
     n.className = 'spo-note';
-    n.innerHTML = '<b>SPOILER</b><span>' + (fine ? '마우스를 올리면 내용이 공개됩니다' : '탭하면 내용이 공개됩니다') + '</span>';
+    n.innerHTML = '<b>SPOILER</b><span>' + '마우스를 올리거나 누르면 내용이 공개됩니다' + '</span>';
     if (h) h.after(n); else p.prepend(n);
-    p.addEventListener('click', function (e) {
-      if (!fine && !p.classList.contains('spo-open')) { e.preventDefault(); p.classList.add('spo-open'); }
-    });
+    // 마우스를 올리면 공개, 벗어나면 다시 가림 / 클릭·탭하면 고정 공개
+    p.addEventListener('mouseenter', function () { p.classList.add('spo-hover'); });
+    p.addEventListener('mouseleave', function () { p.classList.remove('spo-hover'); });
+    p.addEventListener('click', function () { p.classList.add('spo-open'); });
     // 다른 탭으로 갔다 오면 다시 가리기
     document.querySelectorAll('[data-tab]').forEach(function (t) {
       t.addEventListener('click', function () { p.classList.remove('spo-open'); });
     });
-  }
-
-  // 타이틀 화면
-  var CAST = [
-    { id: 'arima', name: '아리마 소이치로', en: 'ARIMA SOICHIRO', role: 'B CLASS HANDLER', href: 'arima.html', cut: 'https://i.imgur.com/kFA6JbE.png', thumb: 'https://i.imgur.com/agVr4YO.png', ko: '내기할까. 이 쓰레기들이 먼저 갈지, 내가 먼저 갈지.', ja: '賭けるか。このクズどもが先にくたばるか、俺が先に逝くか。' },
-    { id: 'hayato', name: '아카바네 하야토', en: 'AKABANE HAYATO', role: 'S CLASS CHASER', href: 'hayato.html', cut: 'https://i.imgur.com/Yp2U6jM.png', thumb: 'https://i.imgur.com/ChLbR9o.png', ko: '당신이 저의 「사슬」이 될 사람이라고요. 그거 참 곤란한데.', ja: 'あなたが俺の『鎖』になる方、ですか。それは困りましたね。' },
-    { id: 'renji', name: '하야미 렌지', en: 'HAYAMI RENJI', role: 'S CLASS CHASER', href: 'renji.html', cut: 'https://i.imgur.com/dyZt8kw.png', thumb: 'https://i.imgur.com/8L87IQa.png', ko: '쉽게 살면 개재밌지, 재미없겠냐? 그치, 파트너?', ja: '楽に生きりゃクソ面白えだろ、つまんねえか？ な、相棒？' },
-    { id: 'itsuki', name: '텐도 이츠키', en: 'TENDO ITSUKI', role: 'S CLASS HANDLER', href: 'itsuki.html', cut: 'https://i.imgur.com/R8iJWLH.png', thumb: 'https://i.imgur.com/JcWxi3h.png', ko: '빡빡하게 굴지 말자고, 우리 사이에.', ja: '堅いこと言いっこなしだって、俺らの仲で。' },
-    { id: 'sakuma', name: '사쿠마 류헤이', en: 'SAKUMA RYUHEI', role: 'A CLASS CHASER', href: 'sakuma.html', cut: 'https://i.imgur.com/q9moN05.png', thumb: 'https://i.imgur.com/YbM63P8.png', ko: '할 일도 많은데 말 걸지 마십쇼.', ja: 'やること山ほどあるんすから、話しかけないでください。' }
-  ];
-  function initTitle() {
-    var ts = document.getElementById('ts');
-    if (!ts || ts.dataset.vn) return;
-    ts.dataset.vn = '1';
-    var sig = new AbortController(); // 페이지가 바뀌면 키 입력 해제
-    var spriteBox = ts.querySelector('.ts-sprites');
-    var thumbs = ts.querySelector('.ts-cast');
-    var plate = ts.querySelector('.ts-plate');
-    CAST.forEach(function (c, i) {
-      var s = document.createElement('div');
-      s.className = 'ts-sprite'; s.dataset.id = c.id;
-      s.style.backgroundImage = 'url(' + c.cut + ')';
-      spriteBox.appendChild(s);
-      var a = document.createElement('a');
-      a.href = c.href; a.dataset.face = c.id; a.dataset.cursor = 'FILE';
-      a.setAttribute('aria-label', c.name);
-      a.style.backgroundImage = 'url(' + c.thumb + ')';
-      a.innerHTML = '<span>0' + (i + 1) + '</span>';
-      thumbs.appendChild(a);
-      a.addEventListener('mouseenter', function () { pick(i, true); });
-      a.addEventListener('focus', function () { pick(i, true); });
-    });
-    var lock = document.createElement('div');
-    lock.className = 'lock'; lock.dataset.face = 'ginjo'; lock.setAttribute('aria-label', '긴죠 아키라 (공개 예정)');
-    lock.style.backgroundImage = 'url(https://i.imgur.com/KWyclOl.png)';
-    lock.dataset.cursor = 'LOCKED';
-    lock.innerHTML = '<span>NEXT</span>';
-    thumbs.appendChild(lock);
-
-    var curI = -1, rot = null, plTimer = null;
-    function pick(i, user) {
-      if (i === curI) return;
-      curI = i;
-      var c = CAST[i];
-      spriteBox.querySelectorAll('.ts-sprite').forEach(function (s) { s.classList.toggle('on', s.dataset.id === c.id); });
-      thumbs.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.face === c.id); });
-      plate.classList.remove('on');
-      clearTimeout(plTimer);
-      plTimer = setTimeout(function () {
-        plate.querySelector('b').textContent = c.name;
-        plate.querySelector('em').textContent = c.en + ' ／ ' + c.role;
-        plate.querySelector('p').textContent = '「' + c.ko + '」';
-        plate.classList.add('on');
-      }, 260);
-      if (user) { clearInterval(rot); rot = setInterval(function () { pick((curI + 1) % CAST.length); }, 7000); }
-    }
-    pick(1);
-    rot = setInterval(function () { if (!ts.classList.contains('playing')) pick((curI + 1) % CAST.length); }, 7000);
-
-    // PRESS ANY KEY
-    var press = ts.querySelector('.ts-press');
-    var seen = false;
-    try { seen = sessionStorage.getItem('sid04-press') === '1'; } catch (e) {}
-    function enter() {
-      if (ts.classList.contains('ready')) return;
-      ts.classList.add('ready');
-      try { sessionStorage.setItem('sid04-press', '1'); } catch (e) {}
-    }
-    if (seen || reduce) { ts.classList.add('ready', 'skip-intro'); }
-    else {
-      press.addEventListener('click', enter);
-      document.addEventListener('keydown', function k(e) { if (!ts.classList.contains('ready')) { enter(); } }, { signal: sig.signal });
-    }
-
-    // 메뉴
-    ts.querySelector('[data-act="config"]').addEventListener('click', showConfig);
-    ts.querySelector('[data-act="start"]').addEventListener('click', play);
-
-    // 프롤로그
-    var scene = ts.querySelector('.vn-scene');
-    var box = scene.querySelector('.vn-box');
-    box.innerHTML = boxHTML(
-      '<button type="button" data-q="auto">AUTO</button><button type="button" data-q="skip">SKIP</button>' +
-      '<button type="button" data-q="log">LOG</button><button type="button" data-q="config">CONFIG</button><button type="button" data-q="title">TITLE</button>');
-    var choices = scene.querySelector('.vn-choices');
-    var dlg = null;
-    var C = {}; CAST.forEach(function (c) { C[c.id] = c; });
-    var SCRIPT = [
-      { text: '注意喚起 ― 야간 항만 지하 제3배수지 일대 출입 자제. 이상 개체 목격 시 즉시 4과로 연락할 것.' },
-      { text: '경시청 본부 청사 지하 3층. 내선 0404.' },
-      { text: '통제선을 이탈한 이능자들을 추적하는 경시청 직속 부서, 수사 제4과.' },
-      { text: '끊임없이 이어지는 순직과 사직률 때문에, 이곳에는 이름이 하나 더 붙어 있다.' },
-      { text: '경시청의 안치실.', big: true },
-      { who: C.arima.name, text: C.arima.ko, sub: C.arima.ja, sprite: 'arima' },
-      { who: C.hayato.name, text: C.hayato.ko, sub: C.hayato.ja, sprite: 'hayato' },
-      { who: C.renji.name, text: C.renji.ko, sub: C.renji.ja, sprite: 'renji' },
-      { who: C.itsuki.name, text: C.itsuki.ko, sub: C.itsuki.ja, sprite: 'itsuki' },
-      { who: C.sakuma.name, text: C.sakuma.ko, sub: C.sakuma.ja, sprite: 'sakuma' },
-      { text: '경시청의 사냥개들, 무법지대의 사형집행인. ― 어디부터 들여다보겠습니까?' }
-    ];
-    function play() {
-      ts.classList.add('playing');
-      scene.hidden = false;
-      choices.classList.remove('on');
-      requestAnimationFrame(function () { scene.classList.add('on'); });
-      dlg = new Dialog(box, SCRIPT, {
-        onLine: function (l) {
-          var on = l.sprite || null;
-          scene.querySelectorAll('.vn-actor').forEach(function (s) { s.classList.toggle('on', s.dataset.id === on); });
-          scene.classList.toggle('dim', !on);
-        },
-        choices: function () { setTimeout(function () { choices.classList.add('on'); var f = choices.querySelector('a,button'); if (f) f.focus(); }, 200); }
-      });
-      box.focus();
-    }
-    // 배우 스프라이트
-    var actors = scene.querySelector('.vn-actors');
-    CAST.forEach(function (c) {
-      var s = document.createElement('div');
-      s.className = 'vn-actor'; s.dataset.id = c.id; s.style.backgroundImage = 'url(' + c.cut + ')';
-      actors.appendChild(s);
-    });
-    function quit() {
-      if (dlg) dlg.stop();
-      scene.classList.remove('on');
-      ts.classList.remove('playing');
-      setTimeout(function () { scene.hidden = true; }, 500);
-    }
-    choices.querySelector('[data-act="title"]').addEventListener('click', quit);
-    box.addEventListener('click', function (e) {
-      var q = e.target.closest('[data-q]');
-      if (!q) { if (dlg) dlg.next(); return; }
-      e.stopPropagation();
-      var k = q.dataset.q;
-      if (k === 'auto') q.classList.toggle('on', dlg.toggleAuto());
-      else if (k === 'skip') dlg.skip();
-      else if (k === 'log') showLog(dlg);
-      else if (k === 'config') showConfig();
-      else if (k === 'title') quit();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!ts.classList.contains('playing') || document.querySelector('.vn-modal')) return;
-      if (e.target.closest && e.target.closest('.vn-choices')) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dlg && dlg.next(); }
-      else if (e.key === 'Escape') quit();
-    }, { signal: sig.signal });
-    // 휠 아래로 = 다음
-    scene.addEventListener('wheel', function (e) { if (e.deltaY > 0 && dlg && !document.querySelector('.vn-modal')) dlg.next(); }, { passive: true });
-
-    // 페이지 이동 시 정리
-    var obs = new MutationObserver(function () {
-      if (!document.body.contains(ts)) { sig.abort(); clearInterval(rot); if (dlg) dlg.stop(); obs.disconnect(); }
-    });
-    obs.observe(document.body, { childList: true });
   }
 
   window.VNInit = function () { try { init(); } catch (e) { console.error(e); } };
