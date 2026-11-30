@@ -34,163 +34,142 @@ html.vc-hover.vc-down .vc-ring::before{transform:rotate(0) scale(.85)}
 .vc-burst::after{border-radius:50%;animation-delay:.06s;border-color:rgba(255,246,210,.7)}
 @keyframes vcBurst{to{transform:rotate(45deg) scale(2.2);opacity:0}}
 
-/* ════════ 페이지 전환: NOW LOADING ════════ */
-.curtain::after{content:"NOW LOADING";position:absolute;right:48px;bottom:40px;font-family:var(--cond);font-weight:700;font-size:.9rem;letter-spacing:.5em;color:var(--yellow);opacity:0}
-body.leaving .curtain::after{opacity:1;transition:opacity .3s .2s;animation:vnLoad 1s steps(4) infinite}
-@keyframes vnLoad{0%{content:"NOW LOADING"}25%{content:"NOW LOADING ."}50%{content:"NOW LOADING . ."}75%{content:"NOW LOADING . . ."}}
-
-/* ════════ 상단 바 CONFIG 버튼 ════════ */
-.vn-cfg-btn{display:flex;align-items:baseline;gap:7px;margin-left:8px;padding:8px 14px;border:1px solid var(--line-2);background:none;font-family:var(--cond);font-weight:600;font-size:.86rem;letter-spacing:.16em;color:var(--sub);cursor:pointer;transition:color .3s,border-color .3s}
-.vn-cfg-btn i{font-style:normal;color:var(--yellow)}
-.vn-cfg-btn:hover{color:var(--yellow);border-color:var(--yellow)}
-
-/* ════════════════ 대화창 ════════════════ */
-.vn-box{position:relative;cursor:pointer;color:#f5f2ea;
-  background:linear-gradient(180deg,rgba(14,13,10,.82),rgba(5,5,4,.94));
-  border:1px solid rgba(227,191,69,.38);
-  box-shadow:inset 0 0 0 4px rgba(5,5,4,.5),inset 0 0 0 5px rgba(227,191,69,.12),0 20px 60px rgba(0,0,0,.6);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.vn-box:focus-visible{outline:1px solid var(--yellow);outline-offset:4px}
-.vn-box::before,.vn-box::after{content:"";position:absolute;width:14px;height:14px;border:0 solid var(--yellow);pointer-events:none}
-.vn-box::before{left:-1px;top:-1px;border-width:2px 0 0 2px}
-.vn-box::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-.vn-plate{position:absolute;left:30px;top:0;transform:translateY(-55%) skewX(-14deg);padding:5px 26px 5px 22px;background:var(--yellow);box-shadow:5px 5px 0 rgba(0,0,0,.5);transition:opacity .3s,transform .4s var(--ease)}
-.vn-plate::after{content:"";position:absolute;right:-12px;top:0;bottom:0;width:6px;background:var(--yellow);opacity:.6}
-.vn-name{display:block;transform:skewX(14deg);font-family:var(--serif);font-weight:800;font-size:1.06rem;letter-spacing:.1em;color:#0a0a09;white-space:nowrap}
-.vn-box.narr .vn-plate{opacity:0;transform:translateY(-30%) skewX(-14deg)}
-.vn-text{font-family:var(--serif);font-weight:700;font-size:1.22rem;line-height:1.95;letter-spacing:.02em;white-space:pre-wrap;text-shadow:0 1px 2px #000}
-.vn-sub{margin-top:4px;font-family:var(--serif);font-size:.84rem;color:var(--sub);min-height:1.4em;opacity:0;transition:opacity .5s}
-.vn-box.done .vn-sub{opacity:1}
-.vn-box.narr .vn-text{color:#d9d3c4}
-.vn-box.big .vn-text{text-align:center;font-size:clamp(2rem,4vw,3rem);line-height:1.5;color:var(--yellow);letter-spacing:.12em}
-.vn-next{position:absolute;right:30px;bottom:22px;width:10px;height:10px;background:var(--yellow);transform:rotate(45deg);opacity:0}
-.vn-box.done .vn-next{opacity:1;animation:vnNext 1s ease-in-out infinite}
-@keyframes vnNext{50%{translate:0 5px;opacity:.4}}
-.vn-quick{position:absolute;right:58px;bottom:12px;display:flex;gap:4px}
-.vn-quick button{padding:3px 10px;background:none;border:0;font-family:var(--cond);font-weight:600;font-size:.74rem;letter-spacing:.24em;color:var(--muted);cursor:pointer;transition:color .3s}
-.vn-quick button:hover,.vn-quick button:focus-visible{color:#f5f2ea}
-.vn-quick button.on{color:var(--yellow)}
-.vn-quick button.on::before{content:"● ";animation:blink 1.2s steps(2,start) infinite}
-
-/* 캐릭터 페이지의 작은 대화창 */
-.vn-box.vn-mini{position:absolute;z-index:4;top:200px;right:56px;width:min(440px,34vw);padding:26px 30px 30px;animation:stFade 1s 1.2s both;transition:opacity .4s}
-.vn-mini .vn-plate{left:22px;padding:3px 20px 3px 16px}
-.vn-mini .vn-name{font-size:.88rem}
-.vn-mini .vn-text{font-size:1.04rem;line-height:1.85;min-height:3.7em}
-.vn-mini.ja .vn-text{font-size:.95rem;color:#d9d3c4}
-.vn-mini .vn-sub{display:none}
-.vn-mini .vn-next{right:18px;bottom:14px;width:8px;height:8px}
-.stage.reading .vn-mini{opacity:.35}
-.stage.reading .vn-mini:hover{opacity:1}
-@media (max-width:900px){.vn-box.vn-mini{display:none}}
-
-/* ════════════════ 모달 (백로그 · 환경설정) ════════════════ */
-.vn-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,3,2,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
-.vn-modal.on{opacity:1}
-.vn-modal-in{position:relative;width:min(680px,100%);max-height:86vh;display:flex;flex-direction:column;padding:34px 38px 30px;border:1px solid rgba(227,191,69,.45);background:linear-gradient(180deg,#12110d,#070706);box-shadow:inset 0 0 0 5px rgba(5,5,4,.6),inset 0 0 0 6px rgba(227,191,69,.12);transform:translateY(16px) scale(.98);transition:transform .45s var(--ease)}
-.vn-modal.on .vn-modal-in{transform:none}
-.vn-modal h2{font-family:var(--cond);font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:.06em;color:#f5f2ea;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
-.vn-modal h2 small{margin-left:14px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.1em;color:var(--yellow)}
-.vn-x{align-self:flex-end;margin-top:22px;padding:8px 18px;border:1px solid var(--line-2);background:none;font-family:var(--cond);font-weight:600;font-size:.8rem;letter-spacing:.24em;color:var(--sub);cursor:pointer;transition:color .3s,border-color .3s}
-.vn-x:hover,.vn-x:focus-visible{color:var(--yellow);border-color:var(--yellow)}
-.vn-log{list-style:none;overflow-y:auto;margin-top:6px;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
-.vn-log li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
-.vn-log b{font-family:var(--serif);font-weight:800;font-size:.86rem;color:var(--yellow)}
-.vn-log li.narr b{color:var(--muted)}
-.vn-log p{font-family:var(--serif);font-size:.95rem;line-height:1.8;color:#e6e1d4}
-.vn-log small{display:block;margin-top:2px;font-size:.78rem;color:var(--muted)}
-.vn-cfg{margin-top:8px}
-.vn-cfg > div{display:grid;grid-template-columns:10em minmax(0,1fr);align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.vn-cfg dt{font-family:var(--serif);font-weight:800;font-size:1rem;color:#f5f2ea}
-.vn-cfg dt span{display:block;font-family:var(--sans);font-weight:400;font-size:.74rem;color:var(--muted)}
-.vn-seg{display:flex;flex-wrap:wrap;gap:6px}
-.vn-seg button{min-width:70px;padding:7px 14px;border:1px solid var(--line-2);background:none;font-family:var(--sans);font-size:.82rem;color:var(--sub);cursor:pointer;transform:skewX(-10deg);transition:all .3s}
-.vn-seg button:hover{border-color:var(--yellow);color:#f5f2ea}
-.vn-seg button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#0a0a09;font-weight:700}
-.vn-cfg-note{margin-top:14px;font-size:.74rem;color:var(--muted)}
-
-/* ════════════════ 백스토리 스포일러 ════════════════ */
-.st-panel.spoiler > *:not(h2):not(.spo-note){filter:blur(9px);opacity:.45;-webkit-user-select:none;user-select:none;transition:filter .6s var(--ease),opacity .6s}
-.st-panel.spoiler.spo-open > *,.st-panel.spoiler.spo-hover > *,.st-panel.spoiler:hover > *,.st-panel.spoiler:focus-within > *{filter:none;opacity:1;-webkit-user-select:auto;user-select:auto}
-.spo-note{position:sticky;top:64px;z-index:2;display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:9px 14px;border:1px solid rgba(224,90,79,.5);background:rgba(20,8,7,.85);max-width:34em;transition:opacity .5s,border-color .5s}
-.st-panel.bare .spo-note{top:8px}
-.spo-note b{padding:1px 8px;background:var(--alert);color:#fff;font-family:var(--cond);font-weight:700;font-size:.74rem;letter-spacing:.24em}
-.spo-note span{font-size:.8rem;color:#e7c6c2}
-.spo-note::after{content:"";margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--alert);animation:blink 1.2s steps(2,start) infinite}
-.st-panel.spoiler.spo-open .spo-note{opacity:.4;border-color:var(--line-2)}
-.st-panel.spoiler.spo-hover .spo-note,.st-panel.spoiler:hover .spo-note{opacity:.4;border-color:var(--line-2)}
 
 /* ════════════════════════════════════════════
-   비주얼 노벨 UI 스킨 — 기존 구성 위에 덧입힘
+   UI 스킨 — 택티컬 HUD × 게임 소개 × 비주얼 노벨
    ════════════════════════════════════════════ */
+:root{
+  --mono:ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace;
+  --glass:linear-gradient(180deg,rgba(14,14,12,.78),rgba(7,7,6,.9));
+  --hair:rgba(236,233,225,.1);
+  --gold-a:rgba(227,191,69,.45);
+  --brk:linear-gradient(var(--yellow),var(--yellow)) left top/12px 1px no-repeat,linear-gradient(var(--yellow),var(--yellow)) left top/1px 12px no-repeat,
+        linear-gradient(var(--yellow),var(--yellow)) right bottom/12px 1px no-repeat,linear-gradient(var(--yellow),var(--yellow)) right bottom/1px 12px no-repeat;
+  --cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  --cut-s:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+}
 
-/* 공용: 비주얼노벨 창 틀 */
-.vn-win{position:relative;background:linear-gradient(180deg,rgba(14,13,10,.8),rgba(5,5,4,.92));border:1px solid rgba(227,191,69,.38);outline:1px solid rgba(227,191,69,.14);outline-offset:-6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ── 페이지 전환 ── */
+.curtain::after{content:"LOADING ▮▮▮▯▯";position:absolute;right:48px;bottom:40px;font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--yellow);opacity:0}
+body.leaving .curtain::after{opacity:1;transition:opacity .3s .15s;animation:vnLoad .8s steps(1) infinite}
+@keyframes vnLoad{0%{content:"LOADING ▮▯▯▯▯"}20%{content:"LOADING ▮▮▯▯▯"}40%{content:"LOADING ▮▮▮▯▯"}60%{content:"LOADING ▮▮▮▮▯"}80%{content:"LOADING ▮▮▮▮▮"}}
 
-/* ── 버튼 → 선택지 ── */
-.btn{padding:15px 30px 15px 46px;background:rgba(5,5,4,.72);border-color:rgba(227,191,69,.45);outline:1px solid rgba(227,191,69,.14);outline-offset:-5px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:var(--serif);font-weight:700;letter-spacing:.14em}
-.btn::after{content:"";position:absolute;left:20px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--yellow);transform:rotate(45deg);transition:background .3s,transform .4s var(--ease)}
-.btn:hover::after{background:#0a0a09;transform:rotate(45deg) scale(1.3)}
-.btn:hover{outline-color:rgba(10,10,9,.35)}
-.btn.primary{background:var(--yellow);outline-color:rgba(10,10,9,.3)}
-.btn.primary::after{background:#0a0a09}
-.btn small{font-family:var(--sans)}
+/* ── 상단 바 ── */
+.vn-cfg-btn{display:flex;align-items:center;gap:8px;margin-left:10px;padding:7px 14px;border:0;background:rgba(236,233,225,.04);box-shadow:inset 0 0 0 1px var(--hair);clip-path:var(--cut-s);font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--sub);cursor:pointer;transition:color .3s,box-shadow .3s}
+.vn-cfg-btn i{font-style:normal;color:var(--yellow)}
+.vn-cfg-btn:hover{color:var(--yellow);box-shadow:inset 0 0 0 1px var(--gold-a)}
+.gnav a[aria-current="page"]::before{content:"";position:absolute;left:4px;top:50%;width:5px;height:5px;margin-top:-2px;background:var(--yellow)}
 
-/* ── 홈 히어로: 문구를 대화창으로 ── */
-.hero .lead{position:relative;display:block;width:fit-content;max-width:100%;min-width:min(520px,100%);margin-top:62px;padding:34px 64px 34px 36px;
-  background:linear-gradient(180deg,rgba(14,13,10,.78),rgba(5,5,4,.92));border:1px solid rgba(227,191,69,.4);outline:1px solid rgba(227,191,69,.14);outline-offset:-6px;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:fadeUp .8s 2.2s var(--ease) both}
-.hero .lead::before{content:"警視庁 捜査第四課";position:absolute;left:24px;top:0;transform:translateY(-55%) skewX(-14deg);padding:4px 22px 4px 18px;background:var(--yellow);color:#0a0a09;font-family:var(--serif);font-weight:800;font-size:.9rem;letter-spacing:.14em;box-shadow:5px 5px 0 rgba(0,0,0,.5)}
-.hero .lead::after{content:"";position:absolute;right:26px;bottom:20px;width:9px;height:9px;background:var(--yellow);transform:rotate(45deg);animation:vnNext 1s 3.4s ease-in-out infinite}
-.hero .lead span:nth-child(1) b{animation-delay:2.6s}.hero .lead span:nth-child(2) b{animation-delay:2.9s}
-.hero-cta{margin-top:34px}
+/* ── 버튼: 각진 택티컬 버튼 ── */
+.btn{padding:14px 30px 14px 44px;border:0;background:rgba(9,9,8,.66);box-shadow:inset 0 0 0 1px var(--gold-a);clip-path:var(--cut);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn::after{content:"▸";position:absolute;left:20px;top:50%;transform:translateY(-52%);font-family:var(--mono);font-size:.9rem;color:var(--yellow);transition:color .3s,translate .4s var(--ease)}
+.btn:hover{box-shadow:inset 0 0 0 1px var(--yellow)}
+.btn:hover::after{color:#0a0a09;translate:3px 0}
+.btn.primary{background:var(--yellow);box-shadow:none}
+.btn.primary::after{color:#0a0a09}
 
-/* ── 섹션 머리: 챕터 표시 ── */
-.shead .no{display:inline-flex;align-items:center;gap:8px}
-.shead .no::before{content:"CHAPTER";padding:1px 8px;background:var(--yellow);color:#0a0a09;font-size:.7rem;letter-spacing:.24em}
-.shead .ko{padding:6px 14px 6px 12px;margin-bottom:6px;border-left:2px solid var(--yellow);background:linear-gradient(90deg,rgba(227,191,69,.1),transparent)}
+/* ── 공용: 비주얼노벨 대화창 / 브리핑 창 ── */
+.hero .lead,.morgue p[data-r=""],.phead .desc,.vn-box{position:relative;background:var(--brk),var(--glass);box-shadow:inset 0 0 0 1px var(--hair);clip-path:var(--cut);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* 창 머리줄 */
+.hero .lead::before,.morgue p[data-r=""]::before,.phead .desc::before{position:absolute;left:22px;right:22px;top:0;height:34px;display:flex;align-items:center;border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:.64rem;font-weight:400;letter-spacing:.24em;color:var(--yellow);white-space:nowrap;overflow:hidden}
+/* 넘김 표시 ▼ */
+.hero .lead::after,.morgue p[data-r=""]::after,.phead .desc::after{content:"";position:absolute;right:22px;bottom:18px;border:5px solid transparent;border-top:7px solid var(--yellow);border-bottom:0;animation:vnNext 1s ease-in-out infinite}
+@keyframes vnNext{50%{translate:0 4px;opacity:.35}}
 
-/* ── 인물 선택: 카드 틀 + 이름표 ── */
-.sel > *{outline:1px solid rgba(227,191,69,.12);outline-offset:-7px}
-.sel > .on,.sel > *:hover{outline-color:rgba(227,191,69,.35)}
-.sel .nm{display:inline-block;margin-top:10px;padding:2px 20px 2px 14px;background:var(--yellow);color:#0a0a09;font-size:1.3rem;transform:skewX(-10deg) translateY(14px);box-shadow:5px 5px 0 rgba(0,0,0,.5)}
-.sel > .on .nm,.sel > *:hover .nm{transform:skewX(-10deg)}
-.sel:hover > .on:not(:hover) .nm{transform:skewX(-10deg) translateY(14px)}
-.sel .rm{display:block;margin-top:10px}
-.sel .go{padding:6px 16px 6px 30px;position:relative;border:1px solid rgba(227,191,69,.45);background:rgba(5,5,4,.7)}
-.sel .go::before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--yellow);transform:rotate(45deg)}
+/* 홈 히어로 */
+.hero .lead{display:block;width:fit-content;max-width:100%;min-width:min(500px,100%);margin-top:56px;padding:56px 70px 30px 26px;font-family:var(--sans);font-weight:700;font-size:clamp(1.15rem,1.9vw,1.6rem);letter-spacing:-.01em;animation:fadeUp .8s 2.2s var(--ease) both}
+.hero .lead::before{content:"▍TRANSMISSION  //  SID-04 · CH.0404    ● REC"}
+.hero .lead span:nth-child(1) b{animation-delay:2.6s}.hero .lead span:nth-child(2) b{animation-delay:2.85s}
+.hero-cta{margin-top:30px}
+
+/* 안치실 */
+.morgue p[data-r=""]{max-width:36em;padding:52px 56px 26px 24px;color:#ddd8cb}
+.morgue p[data-r=""]::before{content:"▍NARRATION  //  FILE 0404-M"}
+
+/* 하위 페이지 머리 */
+.phead .desc{display:inline-block;margin-top:24px;padding:48px 56px 20px 22px;color:#ddd8cb}
+.phead .desc::before{content:"▍BRIEFING  //  RESTRICTED"}
+
+/* 섹션 머리 */
+.shead .no{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:400;font-size:.78rem}
+.shead .no::before{content:"SEC";padding:2px 7px;box-shadow:inset 0 0 0 1px var(--gold-a);font-size:.62rem;letter-spacing:.24em}
+
+/* 인물 선택 */
+.sel > *{outline:1px solid rgba(236,233,225,.06);outline-offset:-7px;transition:flex .9s var(--ease),border-color .5s,outline-color .5s}
+.sel > .on,.sel > *:hover{outline-color:rgba(227,191,69,.3)}
+.sel .num{display:flex;align-items:flex-end;gap:12px}
+.sel .num::after{content:"PERSONNEL FILE";margin-bottom:6px;font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;color:var(--muted);-webkit-text-stroke:0;opacity:0;transition:opacity .4s}
+.sel > .on .num::after,.sel > *:hover .num::after{opacity:1}
+.sel:hover > .on:not(:hover) .num::after{opacity:0}
+.sel .go{position:relative;padding:6px 14px 6px 28px;background:rgba(9,9,8,.7);box-shadow:inset 0 0 0 1px var(--gold-a);clip-path:var(--cut-s);font-family:var(--mono);font-size:.68rem}
+.sel .go::before{content:"▸";position:absolute;left:12px;color:var(--yellow)}
 .sel > *:hover .go{color:#f5f2ea}
 
-/* ── 안치실: 설명을 나레이션 창으로 ── */
-.morgue p[data-r=""]{position:relative;max-width:36em;padding:26px 56px 28px 30px;color:#ddd7c8;
-  background:linear-gradient(180deg,rgba(14,13,10,.8),rgba(5,5,4,.92));border:1px solid rgba(227,191,69,.35);outline:1px solid rgba(227,191,69,.12);outline-offset:-6px;font-family:var(--serif);font-weight:700;line-height:1.95}
-.morgue p[data-r=""]::after{content:"";position:absolute;right:22px;bottom:18px;width:8px;height:8px;background:var(--yellow);transform:rotate(45deg);animation:vnNext 1s ease-in-out infinite}
-
-/* ── 아카이브 카드: 창 틀 ── */
-.arch a{outline:1px solid rgba(227,191,69,.12);outline-offset:-8px;transition:border-color .5s,outline-color .5s}
-.arch a:hover{outline-color:rgba(227,191,69,.4)}
+/* 아카이브 · 정의 카드 */
+.arch a,.def{outline:1px solid rgba(236,233,225,.06);outline-offset:-8px;transition:border-color .5s,outline-color .5s}
+.arch a:hover,.def:hover{outline-color:rgba(227,191,69,.32)}
 .arch a.purple:hover{outline-color:rgba(181,151,196,.4)}
-.arch b{position:relative}
-.arch em{position:relative;padding-left:16px}
-.arch em::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--yellow);transform:rotate(45deg)}
-.arch a.purple em::before{background:#b597c4}
+.arch em{position:relative;padding-left:14px}
+.arch em::before{content:"▸";position:absolute;left:0;font-family:var(--mono);color:var(--yellow)}
+.arch a.purple em::before{color:#b597c4}
 
-/* ── 상단 메뉴: 선택 표시 ── */
-.gnav a[aria-current="page"]::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--yellow);transform:rotate(45deg)}
+/* ── 캐릭터 페이지 대사창 (이름 블록 아래) ── */
+.vn-box{cursor:pointer;color:#f2eee4}
+.vn-box:focus-visible{outline:1px solid var(--yellow);outline-offset:3px}
+.vn-mini{width:min(460px,100%);margin-top:20px;padding:0 44px 18px 20px;animation:stFade .8s 1.2s both}
+.vn-head{display:flex;align-items:center;gap:12px;height:36px;margin-bottom:10px;border-bottom:1px solid var(--hair)}
+.vn-plate{display:flex;align-items:baseline;gap:10px;min-width:0}
+.vn-plate::before{content:"";align-self:center;width:3px;height:14px;background:var(--yellow)}
+.vn-name{font-family:var(--sans);font-weight:700;font-size:.86rem;color:#f5f2ea;white-space:nowrap}
+.vn-plate em{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--yellow);white-space:nowrap}
+.vn-rec{margin-left:auto;font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;color:var(--muted);white-space:nowrap}
+.vn-rec::first-letter{color:var(--alert)}
+.vn-text{font-family:var(--sans);font-weight:500;font-size:.98rem;line-height:1.85;min-height:3.7em;white-space:pre-wrap}
+.vn-box.ja .vn-text{font-family:var(--sans);font-size:.9rem;color:#cfc9bb}
+.vn-sub{display:none}
+.vn-next{position:absolute;right:20px;bottom:16px;border:5px solid transparent;border-top:7px solid var(--yellow);border-bottom:0;opacity:0}
+.vn-box.done .vn-next{opacity:1;animation:vnNext 1s ease-in-out infinite}
+.vn-prog{position:absolute;left:20px;bottom:0;height:2px;width:0;background:var(--yellow);transition:width .3s}
+@media (max-height:780px) and (min-width:901px){.stage .st-org{display:none}}
+@media (max-height:700px) and (min-width:901px){.stage .st-bday{display:none}}
 
-/* ── 하위 페이지: 소개 문구를 대화창으로 ── */
-.phead .desc{display:inline-block;margin-top:22px;padding:18px 48px 18px 24px;color:#ddd7c8;
-  background:linear-gradient(180deg,rgba(14,13,10,.8),rgba(5,5,4,.92));border:1px solid rgba(227,191,69,.35);outline:1px solid rgba(227,191,69,.12);outline-offset:-5px;font-family:var(--serif);font-weight:700}
-.phead .desc::after{content:"";position:absolute;right:18px;bottom:14px;width:7px;height:7px;background:var(--yellow);transform:rotate(45deg);animation:vnNext 1s ease-in-out infinite}
+/* ════════════════ 모달 (환경설정) ════════════════ */
+.vn-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,3,2,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.vn-modal.on{opacity:1}
+.vn-modal-in{position:relative;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;padding:30px 34px 26px;background:var(--brk),linear-gradient(180deg,#121210,#080807);box-shadow:inset 0 0 0 1px var(--hair);clip-path:var(--cut);transform:translateY(14px);transition:transform .45s var(--ease)}
+.vn-modal.on .vn-modal-in{transform:none}
+.vn-modal h2{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--hair);font-family:var(--cond);font-weight:700;font-size:2.3rem;line-height:1;letter-spacing:.06em;color:#f5f2ea}
+.vn-modal h2::before{content:"SYSTEM //";font-family:var(--mono);font-weight:400;font-size:.66rem;letter-spacing:.24em;color:var(--yellow)}
+.vn-modal h2 small{margin-left:auto;font-family:var(--sans);font-size:.76rem;font-weight:500;color:var(--muted)}
+.vn-x{align-self:flex-end;margin-top:20px;padding:8px 16px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--hair);clip-path:var(--cut-s);font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;color:var(--sub);cursor:pointer;transition:color .3s,box-shadow .3s}
+.vn-x:hover,.vn-x:focus-visible{color:var(--yellow);box-shadow:inset 0 0 0 1px var(--gold-a)}
+.vn-cfg > div{display:grid;grid-template-columns:10em minmax(0,1fr);align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid var(--hair)}
+.vn-cfg dt{font-family:var(--sans);font-weight:700;font-size:.92rem;color:#f5f2ea}
+.vn-cfg dt span{display:block;font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:0;color:var(--muted)}
+.vn-seg{display:flex;flex-wrap:wrap;gap:6px}
+.vn-seg button{min-width:64px;padding:7px 12px;border:0;background:rgba(236,233,225,.03);box-shadow:inset 0 0 0 1px var(--hair);clip-path:var(--cut-s);font-family:var(--sans);font-size:.8rem;color:var(--sub);cursor:pointer;transition:all .25s}
+.vn-seg button:hover{box-shadow:inset 0 0 0 1px var(--gold-a);color:#f5f2ea}
+.vn-seg button[aria-pressed="true"]{background:var(--yellow);box-shadow:none;color:#0a0a09;font-weight:700}
+.vn-cfg-note{margin-top:14px;font-family:var(--sans);font-size:.72rem;color:var(--muted)}
 
-/* ── 정의 카드: 창 틀 ── */
-.def{outline:1px solid rgba(227,191,69,.1);outline-offset:-8px;transition:outline-color .5s}
-.def:hover{outline-color:rgba(227,191,69,.32)}
+/* ════════════════ 백스토리 스포일러 ════════════════ */
+/* 문단마다 걸린 등장 애니메이션이 흐림을 덮어쓰지 않도록 !important */
+.st-panel.spoiler > *:not(h2):not(.spo-note){filter:blur(9px)!important;opacity:.4!important;-webkit-user-select:none;user-select:none;transition:filter .6s var(--ease),opacity .6s}
+.st-panel.spoiler.spo-open > *:not(h2):not(.spo-note),.st-panel.spoiler.spo-hover > *:not(h2):not(.spo-note),.st-panel.spoiler:hover > *:not(h2):not(.spo-note),.st-panel.spoiler:focus-within > *:not(h2):not(.spo-note){filter:none!important;opacity:1!important;-webkit-user-select:auto;user-select:auto}
+.spo-note{position:sticky;top:8px;z-index:2;display:flex;align-items:center;gap:12px;max-width:34em;margin:4px 0 14px;padding:9px 14px;background:rgba(24,9,8,.82);box-shadow:inset 0 0 0 1px rgba(224,90,79,.45);clip-path:var(--cut-s);transition:opacity .5s}
+.spo-note b{font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.26em;color:var(--alert)}
+.spo-note b::before{content:"■ "}
+.spo-note span{font-size:.78rem;color:#e7c6c2}
+.st-panel.spoiler.spo-open .spo-note,.st-panel.spoiler.spo-hover .spo-note,.st-panel.spoiler:hover .spo-note{opacity:.35}
 
 /* ════════════════ 모바일 ════════════════ */
+@media (max-width:900px){
+  .vn-mini{width:100%}
+}
 @media (max-width:820px){
-  .hero .lead{min-width:0;width:100%;padding:28px 44px 28px 24px}
-  .morgue p[data-r=""]{padding:22px 40px 24px 22px}
+  .hero .lead{min-width:0;width:100%;padding:52px 46px 24px 20px}
+  .hero .lead::before{content:"▍TRANSMISSION // SID-04   ● REC";left:18px;right:18px}
+  .morgue p[data-r=""]{padding:50px 40px 22px 20px}
   .vn-cfg > div{grid-template-columns:1fr;gap:8px}
-  .vn-modal-in{padding:26px 22px 22px}
+  .vn-modal-in{padding:24px 20px 20px}
 }

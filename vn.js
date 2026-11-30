@@ -212,10 +212,9 @@
   window.VN = { config: showConfig };
 
   // 대화창 마크업
-  function boxHTML(quick) {
-    return '<div class="vn-plate"><span class="vn-name"></span></div>' +
-      '<p class="vn-text"></p><p class="vn-sub"></p><i class="vn-next" aria-hidden="true"></i>' +
-      (quick ? '<div class="vn-quick">' + quick + '</div>' : '');
+  function boxHTML() {
+    return '<div class="vn-head"><span class="vn-plate"><b class="vn-name"></b><em></em></span><span class="vn-rec">● VOICE LOG</span></div>' +
+      '<p class="vn-text"></p><p class="vn-sub"></p><i class="vn-next" aria-hidden="true"></i><i class="vn-prog" aria-hidden="true"></i>';
   }
 
   // ─────────── 페이지별 ───────────
@@ -244,18 +243,25 @@
     var ko = q.querySelector('p').textContent, ja = (q.querySelector('small') || {}).textContent || '';
     var nm = document.querySelector('.st-ko');
     var who = nm ? nm.firstChild.textContent.trim() : '';
+    var en = Array.from(document.querySelectorAll('.st-name span')).map(function (s) { return s.textContent.trim(); }).join(' ');
     var box = document.createElement('div');
     box.className = 'vn-box vn-mini';
     box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
     box.setAttribute('aria-label', who + ' 대사: ' + ko);
     box.innerHTML = boxHTML();
-    q.replaceWith(box);
+    box.querySelector('.vn-plate em').textContent = en;
+    q.remove();
+    var anchor = document.querySelector('.st-ko');
+    var view = document.querySelector('.st-view');
+    if (anchor && anchor.parentNode === view) anchor.after(box);
+    else if (view) view.appendChild(box);
+    else return;
     var lines = [{ who: who, text: ko }];
     if (ja) lines.push({ who: who, text: ja, ja: true });
     var played = false;
     function start() {
       pageDlg = new Dialog(box, lines, {
-        onLine: function (l) { box.classList.toggle('ja', !!l.ja); },
+        onLine: function (l, i) { box.classList.toggle('ja', !!l.ja); box.querySelector('.vn-prog').style.width = 'calc((100% - 40px) * ' + ((i + 1) / lines.length) + ')'; },
         onEnd: function () { pageDlg.stop(); start(); }
       });
     }
