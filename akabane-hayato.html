@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILE 04-AX-818 · 아카바네 하야토 | 捜査第四課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080807;--panel:#0e0d0b;--panel2:#13120e;--line:#2c2a22;--line2:#3a3426;
+  --gold:#e3bf45;--gold2:#a88b3d;--gold3:#4a4333;--txt:#b4b1a8;--dim:#6f6c64;--hi:#f2f0ea;
+  --red:#c4505c;--rec:#d4524e;--purple:#9a78aa;
+  --sans:'Noto Sans KR','Noto Sans JP',sans-serif;--serif:'Noto Serif JP',serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--txt);font:14px/1.8 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 50% 0,#1a170c 0,transparent 60%),
+  linear-gradient(90deg,#e3bf4506 1px,transparent 1px) 0 0/48px 48px,linear-gradient(#e3bf4506 1px,transparent 1px) 0 0/48px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,transparent 0 2px,#0000000d 2px 3px)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);letter-spacing:.14em}
+.tag{font:10px/1 var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.gold{color:var(--gold)}
+.blink{animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ── top bar ── */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:52px;display:flex;align-items:center;gap:18px;padding:0 20px;
+  background:#080807e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:var(--prog,0%);background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.emblem{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:1px solid var(--gold2);
+  background:radial-gradient(circle,var(--gold2) 0 26%,transparent 28%),repeating-conic-gradient(var(--gold2) 0 8deg,transparent 8deg 24deg)}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px var(--serif);letter-spacing:.35em;color:var(--gold2);white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{position:relative;padding:6px 12px;font:11px var(--mono);letter-spacing:.18em;color:var(--dim);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.nav a:hover,.nav a.on{color:var(--hi)}
+.nav a.on::before{transform:scaleX(1)}
+.status{font:10px var(--mono);letter-spacing:.18em;color:var(--gold);white-space:nowrap}
+
+/* ── hero ── */
+.hero{position:relative;z-index:1;padding-top:52px;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.stand{position:relative;min-height:640px;overflow:hidden;border-right:1px solid var(--line)}
+.stand .img{position:absolute;inset:0;background:url(https://i.imgur.com/0XeV8TN.png) center top/cover no-repeat;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08);filter:brightness(.4)}to{transform:scale(1);filter:none}}
+.stand .shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg)),linear-gradient(transparent 55%,var(--bg) 97%),radial-gradient(ellipse at 50% 40%,transparent 50%,#000a)}
+.stand .grid{position:absolute;inset:0;background:linear-gradient(90deg,#e3bf450d 1px,transparent 1px) 0 0/44px 44px,linear-gradient(#e3bf450d 1px,transparent 1px) 0 0/44px 44px;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,#e3bf4522 85%,#e3bf45aa 99%,transparent);animation:scan 6s linear infinite}
+@keyframes scan{to{top:110%}}
+.corner{position:absolute;width:26px;height:26px;border:0 solid var(--gold)}
+.c1{top:20px;left:20px;border-width:1px 0 0 1px}.c2{top:20px;right:20px;border-width:1px 1px 0 0}
+.c3{bottom:20px;left:20px;border-width:0 0 1px 1px}.c4{bottom:20px;right:20px;border-width:0 1px 1px 0}
+.hud{position:absolute;font:10px/2 var(--mono);letter-spacing:.2em;color:#e3bf45b3}
+.hud.tl{top:34px;left:40px}.hud.r{right:40px;top:42%;text-align:right}
+.ticks{position:absolute;right:22px;top:90px;bottom:200px;width:8px;background:repeating-linear-gradient(#e3bf4566 0 1px,transparent 1px 8px)}
+.loader{display:inline-block;width:56px;height:4px;margin-left:8px;vertical-align:middle;border:1px solid var(--gold3);overflow:hidden;position:relative}
+.loader::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:var(--gold);animation:load 1.4s linear infinite}
+@keyframes load{from{left:-30%}to{left:100%}}
+.stand .name{position:absolute;left:40px;right:40px;bottom:44px}
+.stand .name h1{font:700 clamp(34px,5vw,54px)/1.2 var(--serif);color:var(--hi);letter-spacing:.06em;text-shadow:0 2px 20px #000}
+.stand .name .sub{font:12px var(--mono);letter-spacing:.3em;color:#8a8780}
+
+.info{padding:48px 40px 40px;display:flex;flex-direction:column;gap:22px}
+.fileno{font:700 clamp(26px,3.4vw,36px)/1.1 var(--mono);color:#eee;letter-spacing:.04em}
+.fileno small{display:block;font:10px var(--mono);letter-spacing:.3em;color:var(--dim);margin-bottom:8px}
+.idcard{position:relative;display:grid;grid-template-columns:132px 1fr;gap:18px;padding:18px;border:1px solid var(--line2);border-radius:4px;
+  background:linear-gradient(160deg,#17150f,#0c0c0b 70%);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.idcard::before{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(225deg,var(--gold2) 0 50%,transparent 50%)}
+.idphoto{width:132px;height:176px;background:url(https://i.imgur.com/ZLqypSi.png) center top/cover;box-shadow:0 0 0 1px var(--line2);filter:grayscale(.2) contrast(1.05)}
+.idhead{display:flex;align-items:center;gap:8px;font:700 12px var(--serif);letter-spacing:.4em;color:var(--gold2);padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.idhead span{margin-left:auto;font:9px var(--mono);letter-spacing:.2em;color:var(--dim)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px;color:#ddd}
+.stats div b{display:block;font:400 9px var(--mono);letter-spacing:.2em;color:var(--dim)}
+.stats .wide{grid-column:1/3}
+.rank{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;background:var(--gold);color:#0a0a09;font:700 13px var(--mono);clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.mrz{grid-column:1/3;margin:4px -18px -18px;padding:8px 18px;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.28em;color:#3e3c36;white-space:nowrap;overflow:hidden}
+
+.ero{padding:14px 16px;border:1px solid var(--line);background:#0c0c0b}
+.ero .top{display:flex;justify-content:space-between;align-items:baseline}
+.ero .val{font:700 22px var(--mono);color:var(--gold)}
+.segs{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:8px}
+.segs i{height:10px;background:#1c1a14}
+.segs i.on{background:var(--gold);box-shadow:0 0 6px #e3bf4566}
+.segs i.hot{background:var(--rec);animation:blink 1.2s steps(1) infinite}
+.ero .scale{display:flex;justify-content:space-between;margin-top:4px;font:9px var(--mono);color:#4a4842}
+
+.abil{display:grid;grid-template-columns:1.6fr 1fr;border:1px solid var(--line)}
+.abil>div{padding:14px 16px}
+.abil>div+div{border-left:1px solid var(--line)}
+.abil h3{font:700 18px var(--serif);color:var(--hi);margin:2px 0 4px}
+.abil p{font-size:12.5px;color:#8a8780}
+
+/* ── off record ── */
+.rec{position:relative;z-index:1;max-width:1120px;margin:0 auto 0;padding:0 20px}
+.recbox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:16px 22px;border:1px solid var(--line);border-left:2px solid var(--rec);background:#0c0c0b}
+.wave{display:flex;align-items:center;gap:3px;height:34px}
+.wave i{width:3px;background:var(--gold2);border-radius:1px;animation:wv 1.1s ease-in-out infinite alternate}
+@keyframes wv{from{height:15%}to{height:100%}}
+.quote{font-size:15px;color:#ddd}
+.quote b{font:400 11px var(--mono);color:var(--gold);margin-right:8px}
+.player{display:flex;align-items:center;gap:10px;margin-top:6px;font:10px var(--mono);color:var(--dim);letter-spacing:.1em}
+.player .track{flex:1;max-width:220px;height:2px;background:var(--line);position:relative}
+.player .track::after{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold);animation:play 41s linear infinite}
+@keyframes play{from{left:0}to{left:100%}}
+
+.ticker{position:relative;z-index:1;margin:40px 0 0;border-block:1px solid var(--line);overflow:hidden;background:#0b0a08}
+.ticker div{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker span{padding:9px 0;font:11px var(--mono);letter-spacing:.3em;color:#4a4842;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── sections ── */
+section{position:relative;z-index:1;padding:90px 0 10px}
+.sh{display:flex;align-items:flex-end;gap:16px;padding-bottom:12px;margin-bottom:28px;border-bottom:1px solid var(--line);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:90px;height:2px;background:var(--c,var(--gold))}
+.sh .no{font:700 40px/1 var(--mono);color:transparent;-webkit-text-stroke:1px var(--c,var(--gold))}
+.sh h2{font:900 26px/1.2 var(--sans);color:#eee}
+.sh h2 small{display:block;font:400 10px var(--mono);letter-spacing:.3em;color:var(--c,var(--gold))}
+.sh .en{margin-left:auto;font:10px var(--mono);letter-spacing:.24em;color:var(--dim);text-align:right}
+.sub-h{display:flex;align-items:center;gap:10px;margin:44px 0 14px;font:700 16px var(--sans);color:#eee}
+.sub-h::before{content:"";width:4px;height:16px;background:var(--gold)}
+.sub-h span{font:10px var(--mono);letter-spacing:.24em;color:var(--dim);margin-left:auto}
+
+.panel{position:relative;padding:22px 24px;border:1px solid var(--line);background:var(--panel)}
+.panel::before{content:attr(data-k);position:absolute;top:-8px;left:16px;padding:0 8px;background:var(--bg);font:10px var(--mono);letter-spacing:.24em;color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.warn{margin-top:14px;padding:10px 14px;border:1px solid var(--gold3);color:var(--gold);background:repeating-linear-gradient(-45deg,#e3bf4508 0 10px,transparent 10px 20px)}
+
+/* ── backstory VN ── */
+.vn{position:relative;height:520px;border:1px solid var(--line2);overflow:hidden;background:#000;cursor:pointer;user-select:none}
+.vn .bg{position:absolute;inset:0;background:url(https://i.imgur.com/0XeV8TN.png) 70% 12%/cover;filter:brightness(.45) saturate(.8);transition:filter 1s}
+.vn.locked .bg{filter:brightness(.15) blur(6px)}
+.vn .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#080807f2 78%)}
+.lock{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;z-index:3;transition:opacity .5s}
+.lock .stamp{padding:6px 18px;border:2px solid var(--red);color:var(--red);font:700 22px var(--mono);letter-spacing:.3em;transform:rotate(-6deg)}
+.vn:not(.locked) .lock{opacity:0;pointer-events:none}
+.box{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;padding:20px 24px 34px;min-height:170px;border:1px solid var(--line2);background:#0b0a08e8;backdrop-filter:blur(4px);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);opacity:0;transform:translateY(16px);transition:.5s}
+.vn:not(.locked) .box{opacity:1;transform:none}
+.box .who{position:absolute;top:-1px;left:-1px;padding:3px 14px;background:var(--gold);color:#0a0a09;font:700 12px var(--sans);letter-spacing:.1em}
+.box .line{margin-top:14px;font-size:15px;line-height:1.95;color:#ddd;min-height:3.9em}
+.box .line.jp{font:500 17px/1.9 var(--serif);color:var(--hi)}
+.box .tr{margin-top:4px;font-size:13px;color:#8a8780}
+.box .next{position:absolute;right:20px;bottom:10px;font:10px var(--mono);letter-spacing:.2em;color:var(--gold);animation:blink 1.2s steps(1) infinite}
+.vnctl{position:absolute;top:14px;right:14px;z-index:4;display:flex;gap:6px}
+.vnctl button{padding:4px 10px;border:1px solid var(--gold3);background:#0b0a08cc;color:var(--gold);font:10px var(--mono);letter-spacing:.18em;cursor:pointer}
+.vnctl button:hover{background:var(--gold);color:#0a0a09}
+.vnprog{position:absolute;left:24px;right:24px;bottom:10px;z-index:2;display:flex;gap:4px}
+.vnprog i{flex:1;height:2px;background:#2c2a22}
+.vnprog i.on{background:var(--gold)}
+.full{display:none;margin-top:14px}
+.full.show{display:block}
+.full blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:2px solid var(--gold)}
+.full blockquote p:first-child{font:500 15px/1.8 var(--serif);color:var(--hi)}
+.full blockquote p+p{color:#8a8780;font-size:13px}
+
+/* ── personnel ── */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{white-space:nowrap}
+.filters button,.arrows button{padding:6px 14px;border:1px solid var(--line2);background:transparent;color:var(--dim);font:10px var(--mono);letter-spacing:.2em;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover,.arrows button:hover{border-color:var(--gold);color:var(--gold)}
+.arrows{margin-left:auto;display:flex;gap:6px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;cursor:grab}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 250px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);transition:transform .3s,border-color .3s;--c:var(--gold)}
+.card.dawn{--c:var(--purple)}
+.card:hover{transform:translateY(-6px);border-color:var(--c)}
+.card .ph{position:relative;height:320px;background:var(--img) center top/cover no-repeat;overflow:hidden}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--panel))}
+.card .ph b{position:absolute;top:10px;left:12px;z-index:1;font:400 9px var(--mono);letter-spacing:.24em;color:var(--c)}
+.card .bd{flex:1;display:flex;flex-direction:column;padding:4px 16px 14px}
+.card .role{font:9px var(--mono);letter-spacing:.2em;color:var(--c)}
+.card h4{font:700 20px/1.35 var(--serif);color:var(--hi);margin-top:2px}
+.card .jp{font-size:11px;color:#8a8780}
+.card .meta{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:#ccc;font-size:13px}
+.card .chain{font:700 11px var(--mono);color:var(--c);letter-spacing:.1em}
+.card .as{margin-top:8px;font-size:12.5px;color:#9a978f}
+.card .ft{margin-top:auto;padding-top:12px;font:9px var(--mono);letter-spacing:.2em;color:#4a4842}
+
+/* ── play ── */
+.list{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.list>div{display:flex;gap:14px;padding:12px 16px;background:var(--panel2);transition:background .2s}
+.list>div:hover{background:#1a1810}
+.list .k{flex:0 0 76px;font:700 11px var(--mono);letter-spacing:.16em;color:var(--gold)}
+.list .k.w{color:#eee;font:700 13px var(--sans);letter-spacing:0}
+.list .v{flex:1;min-width:0}
+.list .v.dim{color:var(--dim)}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.model{position:relative;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.model.best{border-color:var(--gold);background:linear-gradient(160deg,#1c1909,var(--panel) 60%)}
+.model.best::after{content:"BEST";position:absolute;top:-1px;right:-1px;padding:2px 10px;background:var(--gold);color:#0a0a09;font:700 10px var(--mono);letter-spacing:.2em}
+.model h5{font:700 15px var(--serif);color:var(--hi);margin-bottom:6px;padding-right:44px}
+.model p{font-size:13px}
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cmd{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.2s}
+.cmd:hover{border-color:var(--gold3)}
+.cmd kbd{flex:0 0 auto;padding:1px 10px;border:1px solid var(--gold3);border-bottom-width:3px;border-radius:3px;font:700 12px var(--mono);color:var(--gold);background:#0b0a08}
+.cmd p{font-size:13px}
+.cmd.copied kbd{background:var(--gold);color:#0a0a09}
+.memo{padding:16px 22px;border:1px solid var(--line);border-left:2px solid var(--gold2);background:repeating-linear-gradient(transparent 0 29px,#1f1d17 29px 30px),#0e0e0c;line-height:30px;color:#bbb}
+
+/* ── world ── */
+.acc{border:1px solid var(--line);background:var(--line);display:grid;gap:1px}
+.acc details{background:var(--panel2)}
+.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .d{font:10px var(--mono);letter-spacing:.2em;color:var(--gold);flex:0 0 80px}
+.acc summary h4{font:700 16px var(--sans);color:#eee}
+.acc summary::after{content:"+";margin-left:auto;font:18px var(--mono);color:var(--gold);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details[open]{background:#15130e}
+.acc .body{padding:0 18px 18px 112px}
+.sync{display:grid;gap:8px}
+.sync>div{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:#0c0c0b}
+.sync b{font:700 11px var(--mono);color:var(--gold);letter-spacing:.06em}
+.sync .m{display:flex;gap:3px;margin-bottom:4px}
+.sync .m i{width:16px;height:5px;background:#2c2a22}
+.sync .m i.on{background:var(--gold)}
+.danger{margin-top:12px;padding:8px 12px;border:1px solid var(--rec);color:var(--rec);font-weight:700;background:repeating-linear-gradient(-45deg,#d4524e14 0 10px,transparent 10px 20px)}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ent{border:1px solid var(--bd);background:#0c0c0b;overflow:hidden;transition:border-color .3s}
+.ent:hover{border-color:var(--c)}
+.ent .ph{position:relative;height:260px;background:var(--img) center/cover;overflow:hidden}
+.ent .ph::before{content:"";position:absolute;inset:0;background:inherit;transition:transform .8s}
+.ent:hover .ph::before{transform:scale(1.06)}
+.ent .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0c0c0b)}
+.ent .ph b{position:absolute;top:10px;left:12px;z-index:1;font:400 10px var(--mono);letter-spacing:.2em;color:var(--c)}
+.ent .ph h4{position:absolute;left:16px;bottom:6px;z-index:1;font:900 26px var(--sans);color:#fff;border-left:3px solid var(--c);padding-left:10px}
+.ent p{padding:10px 16px 16px;font-size:13.5px}
+.red{--c:var(--red);--bd:#43292f}.purple{--c:var(--purple);--bd:#352e3c}
+.list>div.hl{background:#19170f}
+.divs .k{flex-basis:128px}
+.list .k.w{flex-basis:96px}
+.divs .k small{display:block;font:400 9px var(--mono);letter-spacing:.14em;color:var(--gold2)}
+.chainfig{display:flex;align-items:center;justify-content:center;gap:0;margin:6px 0 14px}
+.chainfig div{padding:10px 18px;border:1px solid var(--gold3);font:700 12px var(--mono);letter-spacing:.2em;color:var(--gold);background:#0c0c0b}
+.chainfig span{width:60px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 10px);animation:flow 1s linear infinite;background-size:10px 2px}
+@keyframes flow{to{background-position:10px 0}}
+
+/* ── outro ── */
+.site{display:flex;align-items:center;gap:16px;margin-top:80px;padding:20px 24px;border:1px solid var(--gold);background:linear-gradient(90deg,#1c1909,#0c0c0b 70%);text-decoration:none;transition:.3s}
+.site:hover{box-shadow:0 0 30px #e3bf4522;transform:translateY(-2px)}
+.site .go{margin-left:auto;padding:8px 18px;background:var(--gold);color:#0a0a09;font:700 11px var(--mono);letter-spacing:.2em}
+.end{margin:50px 0 40px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font:10px var(--mono);letter-spacing:.2em;color:var(--dim)}
+.end .bc{height:14px;width:50%;margin:0 auto 10px;background:repeating-linear-gradient(90deg,#4a4842 0 2px,transparent 2px 5px)}
+
+/* ── reveal & cursor ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.cur{position:fixed;z-index:200;opacity:0;width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid var(--gold);pointer-events:none;transition:width .2s,height .2s,margin .2s,transform .08s;mix-blend-mode:difference;display:none}
+.cur::before,.cur::after{content:"";position:absolute;background:var(--gold)}
+.cur::before{left:50%;top:-6px;bottom:-6px;width:1px}
+.cur::after{top:50%;left:-6px;right:-6px;height:1px}
+.cur.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+@media (pointer:fine){.cur{display:block}}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .stand{min-height:72vh;border-right:0}
+  .stand .shade{background:linear-gradient(transparent 50%,var(--bg) 97%)}
+  .info{padding:28px 20px}
+  .two,.db,.models{grid-template-columns:1fr}
+  .abil{grid-template-columns:1fr}.abil>div+div{border-left:0;border-top:1px solid var(--line)}
+  .acc .body{padding:0 18px 18px}
+  .sync>div{grid-template-columns:1fr;gap:6px}
+  .brand b{display:none}.status{display:none}
+  .recbox{grid-template-columns:1fr}
+  .sh .en{display:none}
+  .arrows{display:none}
+  .nav a{padding:6px 8px;letter-spacing:.08em}
+  .divs>div{flex-direction:column;gap:4px}
+}
+@media (max-width:480px){
+  .idcard{grid-template-columns:1fr}.idphoto{width:100%;height:240px}
+  .vn{height:560px}.box{left:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+
+<header class="bar" id="bar">
+  <div class="brand"><div class="emblem"></div><b>警視庁</b></div>
+  <nav class="nav" id="nav">
+    <a href="#profile">PROFILE</a>
+    <a href="#character">CHARACTER</a>
+    <a href="#personnel">PERSONNEL</a>
+    <a href="#play">PLAY</a>
+    <a href="#world">WORLD</a>
+  </nav>
+  <div class="status"><span class="blink">●</span> SCAN ／ ACTIVE</div>
+</header>
+
+<!-- ═══ HERO / PROFILE ═══ -->
+<div class="hero" id="profile">
+  <div class="stand">
+    <div class="img"></div><div class="grid"></div><div class="shade"></div><div class="scan"></div>
+    <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+    <div class="ticks"></div>
+    <div class="hud tl"><span class="blink">●</span> ANALYZING<span class="loader"></span></div>
+    <div class="hud r">EROSION 80%+<br>WAVE UNSTABLE<br>CLASS S ／ CHASER</div>
+    <div class="name">
+      <div class="tag gold">SPECIAL ABILITY INVESTIGATION DIVISION</div>
+      <h1>아카바네 하야토</h1>
+      <div class="sub">赤羽 隼人 ／ AKABANE HAYATO</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="fileno rv"><small>TOKYO METROPOLITAN POLICE DEPARTMENT · <span class="gold">● CONFIDENTIAL</span></small>FILE NO. 04-AX-818</div>
+
+    <div class="idcard rv">
+      <div class="idphoto"></div>
+      <div>
+        <div class="idhead"><div class="emblem" style="width:18px;height:18px;flex-basis:18px"></div>警視庁<span>IDENTIFICATION</span></div>
+        <div class="tag gold" style="margin-bottom:4px">● ACTIVE</div>
+        <div style="font:700 24px/1.3 var(--serif);color:var(--hi);letter-spacing:.1em">赤羽 隼人</div>
+        <div class="stats" style="margin-top:10px">
+          <div class="wide"><b>所属</b>경시청 형사부 수사 4과</div>
+          <div><b>階級</b>형사(경부)</div>
+          <div><b>等級</b><span class="rank">S</span>CHASER</div>
+          <div><b>年齢</b>31세</div>
+          <div><b>国籍</b>일본</div>
+        </div>
+      </div>
+      <div class="mrz">IDJPN04AX818‹‹AKABANE‹‹HAYATO‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹</div>
+    </div>
+
+    <div class="ero rv">
+      <div class="top"><div class="tag">EROSION ／ 침식도 · 반지형 측정기</div><div class="val" id="eroVal">0%</div></div>
+      <div class="segs" id="segs"></div>
+      <div class="scale"><span>0</span><span>50</span><span style="color:var(--rec)">90 ⚠ 시해화</span><span>100</span></div>
+    </div>
+
+    <div class="abil rv">
+      <div><div class="tag">能力 ／ ABILITY</div><h3>영락의 그림자</h3><p>공간과 사물이 남긴 그림자를 다루는 이능. 그림자 속으로 신체를 순간 이동하거나, 그림자 자체를 실체화된 검기나 줄로 변형시켜 적의 발목을 옭아매고 급소를 찌른다. 기습과 암살에 특화되어 있다.</p></div>
+      <div><div class="tag">武装 ／ TRACE</div><h3>네크로시스</h3><p>건블레이드 ／ NECROSIS</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="rec rv">
+  <div class="recbox">
+    <div class="wave" id="wave"></div>
+    <div>
+      <div class="tag"><span style="color:var(--rec)" class="blink">● REC</span>　音声記録 ／ OFF-RECORD</div>
+      <div class="quote"><b>[00:12] 반원&gt;</b>“아카바네? 그 자식이랑은 안 엮이는게 좋아. 그 자식이랑 엮인 핸들러들은 다 6개월을 못 갔다고.”</div>
+      <div class="player">▶ <span class="track"></span> 00:12 ／ 00:41　― 익명의 4과 반원</div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker"><div>
+  <span>DSJPN04AX818‹‹AKABANE‹‹HAYATO‹‹‹‹‹‹　／　EROSION LEVEL 80%+　／　HANDLE WITH CAUTION　／　SPECIAL ABILITY INVESTIGATION DIVISION　／　</span>
+  <span>DSJPN04AX818‹‹AKABANE‹‹HAYATO‹‹‹‹‹‹　／　EROSION LEVEL 80%+　／　HANDLE WITH CAUTION　／　SPECIAL ABILITY INVESTIGATION DIVISION　／　</span>
+</div></div>
+
+<main class="wrap">
+
+<!-- ═══ CHARACTER ═══ -->
+<section id="character">
+  <div class="sh rv"><div class="no">01</div><h2><small>CHARACTER DOSSIER</small>인물 정보</h2><div class="en">APPEARANCE ／ PERSONALITY<br>BACKSTORY</div></div>
+
+  <div class="two">
+    <div class="panel rv" data-k="APPEARANCE · 외모">
+      196cm의 독보적인 장신과 압도적 체격. 늘 착용하는 짙은 색의 쓰리피스 정장은 반듯한 주름과 빈틈없는 실루엣으로 이루어져있다. 전투가 잦은 수사 4과에 몸담고 있으면서도 항상 해당 복장을 고수하고 있다. 옷 아래에는 전투의 흔적으로 몸 곳곳에 희미한 흉터가 남아 있다.<br><br>
+      햇빛과 거리를 둔 듯한 창백한 피부. 이마를 덮은 짧고 단정한 백발 아래로 날카롭게 올라간 눈매의 텅 빈 회색빛 눈동자가 자리한다. 표정에는 감정의 기척이 거의 없으며, 시선은 사람을 바라보면서도 어딘가 떨어져 있는 듯 무심하다.<br>
+      트레이스의 반동을 억제하기 위해 매끄러운 검은 가죽장갑을 늘 착용한다. 장갑을 벗는 순간은 파장 동조를 할 때 이외엔 드물다.
+    </div>
+    <div class="panel rv" data-k="PERSONALITY · 성격">
+      인간으로서 마땅히 지녀야 할 공감 능력이나 도덕적 죄책감은 내면에서 도려내어진 것처럼 찾아볼 수 없다. 타인의 절망에 조차 연민을 느끼기는커녕 이성적으로 분석할 뿐, 정의감 따위는 없으며, 냉소적인 관전자로서 수사 4과에 발을 붙이고 있다. 폭력 대신 부드러운 태도로 상대의 숨통을 서서히 조이는 것을 유희로 즐긴다.
+      <div class="warn">⚠ 침식도가 80~90%를 넘나드는 아슬아슬한 상황을 즐기기까지 하는 자기파괴 성향 보유.</div>
+    </div>
+  </div>
+
+  <div class="sub-h rv">백스토리<span>BACKSTORY ／ CLICK TO READ</span></div>
+  <div class="vn locked rv" id="vn">
+    <div class="bg"></div>
+    <div class="lock"><div class="stamp">CLASSIFIED</div><div class="tag">클릭하여 열람 ／ TAP TO DECLASSIFY</div></div>
+    <div class="vnctl"><button id="vnAll" type="button">ALL TEXT</button><button id="vnRe" type="button">REPLAY</button></div>
+    <div class="box"><div class="who" id="vnWho">—</div><div class="line" id="vnLine"></div><div class="tr" id="vnTr"></div><div class="next" id="vnNext">CLICK ▼</div></div>
+    <div class="vnprog" id="vnProg"></div>
+  </div>
+  <div class="panel full" id="vnFull" data-k="BACKSTORY · FULL TEXT">
+    구두굽 소리가 일정한 간격으로 다가와 세 걸음 앞에서 멈췄다. 담배 냄새와 희미한 스모키 향이 한 박자 늦게 끼쳤다. 측정기의 침식도는 80퍼센트를 넘겼는데도 입가엔 나른하고 다정한 미소뿐이었다.
+    <blockquote><p>「ようこそ、初めまして。{{user}}さん、でいらっしゃいますか。俺の『鎖』になってくださる方。」</p><p>어서 오세요, 처음 뵙겠습니다. {{user}} 씨, 맞으신가요? 제 '사슬'이 되실 분.</p></blockquote>
+    눈꼬리가 부드럽게 접혔지만 시선은 다른 곳에 걸려 있었다. 이거 봐라, 꽤 볼만하겠는데. 담배를 쥔 오른손은 허공에서 가만히 멈춰 있었다.<br><br>
+    장갑 낀 왼손이 가볍게 내밀어지다가 악수가 닿기 직전에 멈췄다. 손가락 끝이 아주 미세하게 떨렸고, 반지형 측정기의 불빛이 한 번 깜빡였다. 파장 동조가 아닌 접촉이 이 손에 어떤 반동을 일으키는지는 설명하지 않아도 되는 일이었다. 아직은. 하야토는 아무 일도 없었다는 듯 손을 거둬 정장 앞섶을 매만졌다. 아리마가 그 손끝을 흘끗 보고 천장으로 눈을 돌렸고, 사쿠마는 모니터에서 눈을 떼지 않으려 애썼다. 펌프 소리 사이로 물방울이 두 번 더 떨어졌다. 좀 성가시네. 웃는 얼굴을 유지하는 데 이렇게 힘이 들었던가.
+    <blockquote><p>「…ああ、自己紹介が先でしたね。赤羽隼人。捜査四課の者です。ここは空気が悪いので、場所を移しましょうか。」</p><p>…아, 자기소개가 먼저였군요. 아카바네 하야토. 수사4과 소속입니다. 여기는 공기가 안 좋으니 자리를 옮기죠.</p></blockquote>
+    말을 마치자 몸을 돌렸다. 구두굽 소리가 좁은 복도를 건조하게 굴러갔고, 넓은 등 위로 형광등이 만든 그림자가 길게 늘어졌다. 돌아보진 않았다. 따라올지 말지는 알아서 정하겠지.
+  </div>
+</section>
+
+<!-- ═══ PERSONNEL ═══ -->
+<section id="personnel">
+  <div class="sh rv"><div class="no">02</div><h2><small>PERSONNEL</small>주변 인물</h2><div class="en">METROPOLITAN POLICE<br>DAWN ORGANIZATION</div></div>
+  <div class="filters rv">
+    <button class="on" data-f="all" type="button">ALL</button>
+    <button data-f="mpd" type="button">MPD ／ 4課</button>
+    <button data-f="dawn" type="button">DAWN ／ 黎明</button>
+    <div class="arrows"><button id="pl" type="button">◀</button><button id="pr" type="button">▶</button></div>
+  </div>
+  <div class="rail rv" id="rail">
+    <div class="card" data-g="mpd" style="--img:url(https://i.imgur.com/03x9Z0g.png)"><div class="ph"><b>MPD ／ 001</b></div><div class="bd"><div class="role">METROPOLITAN POLICE ／ HANDLER</div><h4>아리마 소이치로</h4><div class="jp">有馬 宗一郎</div><div class="meta">남성 ／ 43세 ／ B급 핸들러</div><div class="chain">CHAIN → ?</div><div class="as">수사 4과 현장 지휘관 및 실무 총괄. 경시. 수사 4과의 반장.</div><div class="ft">MPD ／ 04-DIV</div></div></div>
+    <div class="card" data-g="mpd" style="--img:url(https://i.imgur.com/UQjXpkC.png)"><div class="ph"><b>MPD ／ 002</b></div><div class="bd"><div class="role">METROPOLITAN POLICE ／ CHASER</div><h4>사쿠마 류헤이</h4><div class="jp">佐久間 隆平</div><div class="meta">남성 ／ 34세 ／ A급 체이서</div><div class="chain">CHAIN → ?</div><div class="as">수사 4과 백업, 현장 데이터 분석 및 추적. 경부.</div><div class="ft">MPD ／ 04-DIV</div></div></div>
+    <div class="card" data-g="mpd" style="--img:url(https://i.imgur.com/URGdS6V.png)"><div class="ph"><b>MPD ／ 003</b></div><div class="bd"><div class="role">METROPOLITAN POLICE ／ CHASER</div><h4>하야미 렌지</h4><div class="jp">速水 蓮司</div><div class="meta">남성 ／ 28세 ／ S급 체이서</div><div class="chain">CHAIN → ?</div><div class="as">수사 4과에서 제일 가벼운 남자. 경부보. 현장 담당.</div><div class="ft">MPD ／ 04-DIV</div></div></div>
+    <div class="card" data-g="mpd" style="--img:url(https://i.imgur.com/uO6WTns.png)"><div class="ph"><b>MPD ／ 004</b></div><div class="bd"><div class="role">METROPOLITAN POLICE ／ HANDLER</div><h4>텐도 이츠키</h4><div class="jp">天道 樹</div><div class="meta">남성 ／ 24세 ／ S급 핸들러</div><div class="chain">CHAIN → ?</div><div class="as">4과의 정비담당. 순사부장. 분위기 메이커.</div><div class="ft">MPD ／ 04-DIV</div></div></div>
+    <div class="card" data-g="mpd" style="--img:url(https://i.imgur.com/RDnuk8O.png)"><div class="ph"><b>MPD ／ 005</b></div><div class="bd"><div class="role">METROPOLITAN POLICE ／ HANDLER</div><h4>긴죠 아키라</h4><div class="jp">銀城 彰 ／ GINJO AKIRA</div><div class="meta">A급 핸들러</div><div class="chain">CHAIN → ?</div><div class="as">매일같이 잠만 자는 권태로운 인간. 순사부장.</div><div class="ft">MPD ／ 04-DIV</div></div></div>
+    <div class="card dawn" data-g="dawn" style="--img:url(https://i.imgur.com/KifKTIT.png)"><div class="ph"><b>DAWN ／ 001</b></div><div class="bd"><div class="role">DAWN ORGANIZATION ／ CHASER</div><h4>쿠로사와 토오루</h4><div class="jp">黒沢 徹</div><div class="meta">남성 ／ 33세 ／ S급 체이서</div><div class="as">특임 집행관 (여명기관)</div><div class="ft">DAWN ／ CLASS-S</div></div></div>
+    <div class="card dawn" data-g="dawn" style="--img:url(https://i.imgur.com/cmTPx4y.png)"><div class="ph"><b>DAWN ／ 002</b></div><div class="bd"><div class="role">DAWN ORGANIZATION ／ HANDLER</div><h4>시라네 카나에</h4><div class="jp">白根 要</div><div class="meta">여성 ／ 24세 ／ S급 핸들러</div><div class="as">침식 데이터 연구원 (여명기관)</div><div class="ft">DAWN ／ CLASS-S</div></div></div>
+  </div>
+</section>
+
+<!-- ═══ PLAY ═══ -->
+<section id="play">
+  <div class="sh rv"><div class="no">03</div><h2><small>PLAY GUIDE</small>플레이 가이드</h2><div class="en">INTRODUCTION ／ PERSONA<br>MODEL ／ COMMAND</div></div>
+
+  <div class="sub-h rv">도입<span>INTRODUCTION</span></div>
+  <div class="list rv">
+    <div><div class="k">CASE 01</div><div class="v">폭우가 쏟아지는 날 하야토와 체인이 된 {{user}}가 도쿄 항만 구역 지하철 제3배수지—통칭 '심해의 안치소'에서 만나게 됩니다.</div></div>
+    <div><div class="k">CASE 02</div><div class="v">{{user}}가 모종의 이유로 수사 4과로 좌천되어 하야토와 처음 만나게 됩니다. 자유도입에 가깝습니다.</div></div>
+  </div>
+
+  <div class="two" style="margin-top:0">
+    <div>
+      <div class="sub-h rv">추천 페르소나<span>RECOMMENDED</span></div>
+      <div class="list rv">
+        <div><div class="k">01</div><div class="v">{{char}}의 전 연인</div></div>
+        <div><div class="k">02</div><div class="v">수사 4과에 가족이 있었던 {{user}}</div></div>
+        <div><div class="k">03</div><div class="v">수사 4과의 누군가의 혈육</div></div>
+        <div><div class="k">04</div><div class="v">여명기관의 스파이 {{user}}</div></div>
+        <div><div class="k">05</div><div class="v">{{char}}의 의붓남매/형제</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sub-h rv">페르소나 양식<span>TEMPLATE</span></div>
+      <div class="list rv">
+        <div><div class="k w">이름</div><div class="v dim">이름(원어 표기)</div></div>
+        <div><div class="k w">성별</div><div class="v dim">(HL/BL, 윶탑 가능)</div></div>
+        <div><div class="k w">나이</div><div class="v dim">—</div></div>
+        <div><div class="k w">소속/등급</div><div class="v dim">수사 4과 핸들러(고정) / 등급(F~S)</div></div>
+        <div><div class="k w">직급</div><div class="v dim">(순사부장/경부보/경부/경시)</div></div>
+        <div><div class="k w">이능</div><div class="v dim">이름 / 효과</div></div>
+        <div><div class="k w">트레이스</div><div class="v dim">이름 / 형태 / 능력</div></div>
+        <div><div class="k w">성격 · 외모 · 비밀</div><div class="v dim">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-h rv">추천 모델<span>RECOMMENDED MODEL</span></div>
+  <div class="models rv">
+    <div class="model"><h5>Gemini 2.5 + Gemini flash 3.7</h5><p>조롱성 멘트가 많습니다. 무난하게 추천. 진짜 개자식입니다. (레전드 하자남이라 긍편 켜시는 걸 추천드립니다.)</p></div>
+    <div class="model best"><h5>Gemini 4 Carbon</h5><p>가장 의도한 성격과 맞게 나옵니다. 겉과 속이 다른 면모가 확실하며, 예의 있는 듯 없는 모습을 보여줍니다. 이중적인 작태가 가장 잘 보이기에 제일 추천합니다!</p></div>
+    <div class="model"><h5>Opus 5.5</h5><p>미스테리어스 개자식이 됩니다⋯ 속도감 탓에 2.5와 섞어 쓰시는 걸 추천합니다. 초반을 오오푸스로 진행하시다 2.5로 갈아타시면 괜찮습니다.</p></div>
+  </div>
+
+  <div class="sub-h rv">내장 명령어<span>COMMAND ／ CLICK TO COPY</span></div>
+  <div class="cmds rv">
+    <div class="cmd" data-c="깡"><kbd>깡</kbd><p>즉시 과도한 집착, 소유, 통제, 숭배 등의 부정적인 반응을 완화합니다.</p></div>
+    <div class="cmd" data-c="드라마"><kbd>드라마</kbd><p>현재 내용이 드라마일때의 시청자 반응을 출력합니다. (Gemini 2.5 추천)</p></div>
+    <div class="cmd" data-c="수첩"><kbd>수첩</kbd><p>{{char}}의 사건수첩을 구경합니다. 진행이 막힌다 싶을 때 써보세요.</p></div>
+    <div class="cmd" data-c="2ch"><kbd>2ch</kbd><p>2ch글을 살펴봅니다. (매운맛)</p></div>
+    <div class="cmd" data-c="커뮤"><kbd>커뮤</kbd><p>경시청 내 익명 커뮤니티 글을 살펴봅니다.</p></div>
+    <div class="cmd" data-c="사건"><kbd>사건</kbd><p>즉시 랜덤한 사건이 발생합니다.</p></div>
+    <div class="cmd" data-c="문체"><kbd>문체</kbd><p>문체를 점검하고 되돌립니다.</p></div>
+  </div>
+
+  <div class="sub-h rv">문체 지침<span>STYLE &amp; NSFW</span></div>
+  <div class="panel rv" data-k="NOTICE" style="border-left:2px solid var(--gold)">문체 지침+NSFW 지침 들어가있습니다!<br>NSFW 지침 쪽은 하야토의 취향 이슈로 조금 빡셀 수도 있습니다⋯. (ex. 브레스컨트롤, 기구 사용⋯.)</div>
+
+  <div class="sub-h rv">크리에이터 코멘트<span>備忘 ／ CREATOR MEMO</span></div>
+  <div class="memo rv">수사 4과 시리즈의 첫 캐릭터인 아카바네 하야토입니다 ^_^⋯. 뭐 이딴게 다있어? 하는 캐릭터에서 '이딴'을 맡고있습니다. 도덕성도 없고, 양심도 없고, 가스라이팅만 하는 미친놈과 버디가 되어보세요⋯.<br>하야토는 항상 웃고있으나 기분이 좋은 캐릭터는 아니고, 그냥 슬픈남자도 아니고 미친 남자입니다⋯. NSFW 쪽에서는 온갖 쓰레기통 취향을 가지고 있으니 기겁하지 않으시길 바랍니다(제발)<br>페소가 송충이를 줄 틈도 없이 송충이를 양동이로 투척하는 놈이니 주의를 부탁드리며⋯ 숨쉬듯 가스라이팅을하니 쥐어패보시는것도 괜찮을 성 싶습니다. 닦기 힘들지만 닦여도 그냥 젠틀한 개새키 같습니다⋯(ㅠㅠ) 즐겁게 플레이 해주세요!</div>
+</section>
+
+<!-- ═══ WORLD ═══ -->
+<section id="world">
+  <div class="sh rv"><div class="no">04</div><h2><small>ARCHIVE ／ WORLD DATABASE</small>세계관 자료</h2><div class="en">FILE NO. 04-AX-818<br>CLASSIFIED</div></div>
+
+  <div class="acc rv">
+    <details open><summary><div class="d">DATA／001</div><h4>이능</h4></summary><div class="body">발단이 된 것은 응결핵이 된 미지의 광물로 인한 감염. 50년 전, 전 지구적 가뭄을 해결하기 위해 강대국들이 연합하여 초대형 '인공강우 프로젝트'를 실시했다. 전염률이 매우 높아 광물 가루를 품은 비와 눈이 전 세계로 쏟아져 내린 순간, 토양과 강, 댐으로 스며들며 사람들의 호흡기와 식수를 통해 순식간에 인류의 40%를 감염시켰다. 그 이후로도 이능력자나 여타 수단으로 감염자는 계속해서 늘어나는 중이다. 하지만 이능에 각성하는건 순전히 형질이 맞아야하기 때문이기에 감염되었다고 해서 모두가 이능력자가 되지는 않는다. 모든 이능력자는 국가의 관리 대상이며, 이능이 발현된 자에게는 국가 등록 의무가 따른다. 등록하지 않은 이능력자는 불법으로 간주된다.</div></details>
+    <details><summary><div class="d">DATA／002</div><h4>체이서</h4></summary><div class="body">이능에 각성한 자들. 발견 즉시 국가에 등록할 의무가 따르며, F부터 S까지 등급으로 분류된다. S급 체이서는 전용 무기인 트레이스 없이도 능력을 난사할 수 있다.</div></details>
+    <details><summary><div class="d">DATA／003</div><h4>핸들러</h4></summary><div class="body">체이서의 침식도를 낮추며 이능을 지닌 자들. 국가의 관리 대상이며 F부터 S등급까지 존재한다. 이능 자체의 파괴력은 체이서에 미치지 못하나 고유한 제어 파장을 지닌다. A급 이상부터는 전용 트레이스를 지급받는다. 체이서와 달리 침식도가 쌓이지 않으며, 별도의 파장 동조를 필요로 하지 않는다.</div></details>
+    <details><summary><div class="d">DATA／004</div><h4>트레이스</h4></summary><div class="body">체이서와 핸들러의 이능을 온전히 담아내기 위한 특수 무기. 체이서의 폭주를 억제하고 핸들러의 파장을 압축해 효율적인 파괴력을 이끌어낸다. 사용자마다 고유한 형태를 띤다.</div></details>
+    <details><summary><div class="d">DATA／005</div><h4>침식도</h4></summary><div class="body">체이서가 이능을 사용할 때마다 신경계와 뇌에 쌓이는 잔류 오염 수치. 이능의 위력과 범위에 비례하여 침식도가 가속되며, 쌓일수록 뇌에 과부하를 유발한다. 침식도는 반지형 장비를 통해 실시간으로 확인할 수 있다. 침식도를 낮추기 위해서는 핸들러와의 파장 동조가 필수적.<div class="danger">⚠ 90%를 넘는 순간부터 시해화가 진행된다.</div></div></details>
+    <details><summary><div class="d">DATA／006</div><h4>파장 동조</h4></summary><div class="body"><div class="sync">
+      <div><div><div class="m"><i class="on"></i><i></i><i></i><i></i></div><b>01 방사형 ／ AMBIENT</b></div><div>근접 상태를 유지하며 가벼운 공조를 수행한다. 일상적인 수준의 미미한 침식을 해소한다.</div></div>
+      <div><div><div class="m"><i class="on"></i><i class="on"></i><i></i><i></i></div><b>02 신체접촉 ／ PHYSICAL</b></div><div>피부의 직접적인 접촉을 통한 동조. 손을 잡거나 포옹 등의 접촉으로 신체적 부하와 가벼운 침식도를 안정화한다.</div></div>
+      <div><div><div class="m"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><b>03 점막접촉 ／ MUCOSAL</b></div><div>보다 깊은 단계의 동조 방식. 깊게 침식된 신경계를 붙잡고 광역 이능의 폭주를 억누를 수 있다.</div></div>
+      <div><div><div class="m"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><b>04 성적접촉 ／ INTIMATE</b></div><div>가장 깊은 단계의 동조. 한계치까지 치솟은 침식도를 크게 낮추고 체이서의 신경계를 안정 상태로 되돌린다.</div></div>
+    </div></div></details>
+  </div>
+
+  <div class="sub-h rv" style="--gold:var(--red)">위험 개체<span>RESTRICTED ／ RED DATABASE</span></div>
+  <div class="db">
+    <div class="ent red rv"><div class="ph" style="--img:url(https://i.imgur.com/hFbnUpS.png)"><b>RED-001 · TERMINAL</b><h4>로스트</h4></div><p>체이서가 한계 이상으로 폭주하여 핸들러의 파장 동조조차 통하지 않는 구제 불능의 파멸 상태. 이 상태에 도달한 체이서는 시해로 변이하기 시작하며 즉결처분 대상으로 지정된다.</p></div>
+    <div class="ent red rv"><div class="ph" style="--img:url(https://i.imgur.com/MTgr9JW.png)"><b>RED-002 · ILLEGAL TRACE</b><h4>아포크리파</h4></div><p>국가의 감시망을 피해 밀거래되는 불법 개조 트레이스. 주로 여명기관을 출처로 하며 인간의 신경계에 심각한 부담을 발생시키고 이능자의 폭주와 시해화를 촉진한다.</p></div>
+  </div>
+
+  <div class="sub-h rv" style="--gold:var(--purple)">변이 개체 및 비인가 조직<span>UNAUTHORIZED ／ PURPLE DATABASE</span></div>
+  <div class="db">
+    <div class="ent purple rv"><div class="ph" style="--img:url(https://i.imgur.com/PRL9fw0.png)"><b>PURPLE-001 · 屍骸</b><h4>시해</h4></div><p>모든 시해는 인간으로부터 비롯되었지만, 인간다운 사고는 할 수 없다. 오직 본능대로 움직이는 괴물. 주식은 인간. 인간을 많이 섭취할 수록 그 몸체가 커진다는 연구결과가 있다. 각 도시의 음지에 주로 꼬여 철 냄새를 풍기고 기괴한 노이즈의 울음소리를 낸다.<br>일반적인 물리 무기로는 타격되지 않으며, 오직 이능이나 트레이스로만 도살할 수 있다. 시해의 형태는 각양각색이나, 기괴하게 뒤틀린 시신에 광물로 된 붉은 뼈가 돋아나있고 코어가 존재한다. 뼈의 성분은 감염원이 된 미지의 광물이다. 수사 4과의 주 업무 대상.</p></div>
+    <div class="ent purple rv"><div class="ph" style="--img:url(https://i.imgur.com/x28cMNs.png)"><b>PURPLE-002 · DAWN</b><h4>여명기관</h4></div><p>국가의 통제와 법의 감시를 피해 버려지거나 추방된 불법 이능자들을 규합하고 비호하는 반사회적 밀거래 조직. 겉으로는 평범한 기업이나 재단의 탈을 쓰고 있으나 그 이면에서는 아포크리파를 밀조·유통한다.</p></div>
+  </div>
+
+  <div class="sub-h rv" style="--gold:var(--gold2)">경시청 수사 부서<span>GOVERNMENT ／ METROPOLITAN POLICE</span></div>
+  <div class="list divs rv">
+    <div><div class="k w">수사 1과<small>DIV／01 MAJOR CRIMES</small></div><div class="v">살인 등 흉악 강력 사건을 전담하는 엘리트 집단. 엄격한 위계질서와 결속을 자랑하나, 이능 범죄를 다루는 4과를 경계하며 마찰을 빚는다.</div></div>
+    <div><div class="k w">수사 2과<small>DIV／02 INTELLIGENCE</small></div><div class="v">금융사기 및 지능범죄를 담당하는 부서.</div></div>
+    <div><div class="k w">수사 3과<small>DIV／03 PROPERTY</small></div><div class="v">절도 및 도난 사건을 담당한다. 이능 관련 사건이 확인될 경우 전담 조력자가 현장에 투입된다.</div></div>
+    <div class="hl"><div class="k w gold">수사 4과<small>DIV／04 SPECIAL ABILITY</small></div><div class="v">불법 트레이스와 아포크리파 관련 범죄를 소탕하기 위해 설립된 이능 전문수사반. 끊임없이 이어지는 순직과 사직률 때문에 통칭 「경시청의 안치실」이라 불린다. 통제선을 이탈한 이능자들을 추적하는 경시청 직속 부서다.</div></div>
+    <div class="hl"><div class="k w" style="color:var(--rec)">즉결처분<small>DISPOSAL</small></div><div class="v">수사 4과는 일반적인 법적 절차나 재판 과정을 무시할 수 있는 즉결 처분권을 부여받았다. 아포크리파에 오염되거나 폭주하여 핸들러의 제어를 상실한 로스트 상태의 체이서를 발견 즉시 사살하거나 처형할 수 있다. 이들은 국가가 공인한 사형 집행인으로 활동하며, 도시의 어둠 속에서 인간성을 상실한 괴물들을 침묵시키는 임무를 수행한다.</div></div>
+  </div>
+
+  <div class="sub-h rv">PAIR SYSTEM<span>LINK PROTOCOL ／ CHAIN</span></div>
+  <div class="panel rv" data-k="체인 ／ PARTNER">
+    <div class="chainfig"><div>CHASER</div><span></span><div>CHAIN</div><span></span><div>HANDLER</div></div>
+    경시청은 이능 범죄에 대응하기 위해 2인 1조의 파트너 체제를 고수한다. 특히 수사 4과에서는 체이서와 핸들러를 한 조로 묶어 운용하며, 이들의 공식 명칭을 「체인」이라 부른다. 체이서는 강력한 이능을 담당하고, 핸들러는 파트너의 침식도를 관리하며 이능의 폭주를 억제한다.
+  </div>
+</section>
+
+<a class="site rv" href="https://sousayonka.github.io/" target="_blank" rel="noopener">
+  <div class="emblem" style="width:36px;height:36px;flex-basis:36px;border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 22%,transparent 24%),repeating-conic-gradient(var(--gold) 0 7deg,transparent 7deg 20deg)"></div>
+  <div><div class="tag gold">OFFICIAL SITE ／ 捜査第四課</div><div style="font:700 16px var(--sans);color:var(--hi)">수사 4과 소개 페이지 바로가기</div><div style="font-size:11px;color:#8a8780">세계관 · 수사원 명부 · 여명기관</div></div>
+  <div class="go">OPEN →</div>
+</a>
+
+<div class="end"><div class="bc"></div>SPECIAL ABILITY INVESTIGATION DIVISION ／ END OF FILE<br><span class="gold">● CLASSIFIED ／ INTERNAL USE ONLY</span></div>
+</main>
+
+<script>
+(() => {
+  // 웨이브 바
+  const wave = document.getElementById('wave');
+  for (let i = 0; i < 28; i++) { const b = document.createElement('i'); b.style.animationDelay = (Math.random() * -1.1).toFixed(2) + 's'; b.style.animationDuration = (0.6 + Math.random() * 0.8).toFixed(2) + 's'; wave.appendChild(b); }
+
+  // 침식도 게이지 (80%+ 연출)
+  const segs = document.getElementById('segs'), ev = document.getElementById('eroVal');
+  for (let i = 0; i < 20; i++) segs.appendChild(document.createElement('i'));
+  let started = false;
+  const runEro = () => {
+    if (started) return; started = true;
+    const target = 84; let v = 0;
+    const t = setInterval(() => {
+      v = Math.min(target, v + 2); ev.textContent = v + '%';
+      [...segs.children].forEach((s, i) => { const th = (i + 1) * 5; s.className = th <= v ? (th > 80 ? 'hot' : 'on') : ''; });
+      if (v >= target) clearInterval(t);
+    }, 28);
+  };
+
+  // 스크롤 등장 + 네비 활성화
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('ero')) runEro(); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  const links = [...document.querySelectorAll('#nav a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const bar = document.getElementById('bar');
+  const onScroll = () => {
+    const y = scrollY + 120; let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--prog', (h > 0 ? scrollY / h * 100 : 0) + '%');
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 백스토리 비주얼노벨
+  const L = [
+    ['나레이션', '구두굽 소리가 일정한 간격으로 다가와 세 걸음 앞에서 멈췄다. 담배 냄새와 희미한 스모키 향이 한 박자 늦게 끼쳤다.'],
+    ['나레이션', '측정기의 침식도는 80퍼센트를 넘겼는데도 입가엔 나른하고 다정한 미소뿐이었다.'],
+    ['아카바네 하야토', '「ようこそ、初めまして。{{user}}さん、でいらっしゃいますか。俺の『鎖』になってくださる方。」', "어서 오세요, 처음 뵙겠습니다. {{user}} 씨, 맞으신가요? 제 '사슬'이 되실 분."],
+    ['나레이션', '눈꼬리가 부드럽게 접혔지만 시선은 다른 곳에 걸려 있었다. 이거 봐라, 꽤 볼만하겠는데. 담배를 쥔 오른손은 허공에서 가만히 멈춰 있었다.'],
+    ['나레이션', '장갑 낀 왼손이 가볍게 내밀어지다가 악수가 닿기 직전에 멈췄다. 손가락 끝이 아주 미세하게 떨렸고, 반지형 측정기의 불빛이 한 번 깜빡였다.'],
+    ['나레이션', '파장 동조가 아닌 접촉이 이 손에 어떤 반동을 일으키는지는 설명하지 않아도 되는 일이었다. 아직은. 하야토는 아무 일도 없었다는 듯 손을 거둬 정장 앞섶을 매만졌다.'],
+    ['나레이션', '아리마가 그 손끝을 흘끗 보고 천장으로 눈을 돌렸고, 사쿠마는 모니터에서 눈을 떼지 않으려 애썼다. 펌프 소리 사이로 물방울이 두 번 더 떨어졌다.'],
+    ['나레이션', '좀 성가시네. 웃는 얼굴을 유지하는 데 이렇게 힘이 들었던가.'],
+    ['아카바네 하야토', '「…ああ、自己紹介が先でしたね。赤羽隼人。捜査四課の者です。ここは空気が悪いので、場所を移しましょうか。」', '…아, 자기소개가 먼저였군요. 아카바네 하야토. 수사4과 소속입니다. 여기는 공기가 안 좋으니 자리를 옮기죠.'],
+    ['나레이션', '말을 마치자 몸을 돌렸다. 구두굽 소리가 좁은 복도를 건조하게 굴러갔고, 넓은 등 위로 형광등이 만든 그림자가 길게 늘어졌다.'],
+    ['나레이션', '돌아보진 않았다. 따라올지 말지는 알아서 정하겠지.'],
+  ];
+  const vn = document.getElementById('vn'), who = document.getElementById('vnWho'), line = document.getElementById('vnLine'), tr = document.getElementById('vnTr'), nx = document.getElementById('vnNext'), prog = document.getElementById('vnProg');
+  L.forEach(() => prog.appendChild(document.createElement('i')));
+  let idx = -1, typing = null, full = '';
+  const show = (i) => {
+    idx = i; const [w, t, k] = L[i];
+    who.textContent = w; line.className = 'line' + (t.startsWith('「') ? ' jp' : ''); tr.textContent = '';
+    [...prog.children].forEach((p, j) => p.classList.toggle('on', j <= i));
+    nx.textContent = i === L.length - 1 ? 'END ■' : 'CLICK ▼';
+    clearInterval(typing); full = t; let n = 0; line.textContent = '';
+    typing = setInterval(() => { n += 1; line.textContent = full.slice(0, n); if (n >= full.length) { clearInterval(typing); typing = null; tr.textContent = k || ''; } }, 28);
+  };
+  vn.addEventListener('click', (e) => {
+    if (e.target.closest('.vnctl')) return;
+    if (vn.classList.contains('locked')) { vn.classList.remove('locked'); show(0); return; }
+    if (typing) { clearInterval(typing); typing = null; line.textContent = full; tr.textContent = L[idx][2] || ''; return; }
+    if (idx < L.length - 1) show(idx + 1);
+  });
+  document.getElementById('vnRe').onclick = () => { vn.classList.remove('locked'); show(0); };
+  const fullBox = document.getElementById('vnFull');
+  document.getElementById('vnAll').onclick = () => { fullBox.classList.toggle('show'); if (fullBox.classList.contains('show')) fullBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+  // 인물 레일: 필터, 화살표, 드래그
+  const rail = document.getElementById('rail');
+  document.querySelectorAll('.filters [data-f]').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.filters [data-f]').forEach((x) => x.classList.toggle('on', x === b));
+    rail.querySelectorAll('.card').forEach((c) => c.style.display = b.dataset.f === 'all' || c.dataset.g === b.dataset.f ? '' : 'none');
+    rail.scrollTo({ left: 0, behavior: 'smooth' });
+  });
+  document.getElementById('pl').onclick = () => rail.scrollBy({ left: -264, behavior: 'smooth' });
+  document.getElementById('pr').onclick = () => rail.scrollBy({ left: 264, behavior: 'smooth' });
+  let down = false, sx = 0, sl = 0, moved = false;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; rail.classList.add('drag'); } rail.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { down = false; rail.classList.remove('drag'); });
+
+  // 명령어 복사
+  document.querySelectorAll('.cmd').forEach((c) => c.onclick = () => {
+    const done = () => { c.classList.add('copied'); setTimeout(() => c.classList.remove('copied'), 900); };
+    if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.c).then(done, done); else done();
+  });
+
+  // 커서
+  const cur = document.getElementById('cur');
+  if (matchMedia('(pointer:fine)').matches) {
+    addEventListener('mousemove', (e) => { cur.style.opacity = 1; cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('a,button,summary,.vn,.cmd,.card').forEach((el) => { el.addEventListener('mouseenter', () => cur.classList.add('big')); el.addEventListener('mouseleave', () => cur.classList.remove('big')); });
+  }
+})();
+</script>
+</body>
+</html>
